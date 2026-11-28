@@ -1,0 +1,120 @@
+---
+import config from "../../../site.config";
+import { isExternal } from "../../lib/text";
+import Icon from "./Icon.astro";
+import Wordmark from "./Wordmark.astro";
+
+const { nav, action } = config.header;
+const external = (href: string) => (isExternal(href) ? { target: "_blank", rel: "noopener" } : {});
+---
+
+<header class="header" data-site-header>
+  <div class="inner">
+    <a href="/" class="home" aria-label={`${config.studio.name} home`}><Wordmark /></a>
+    <nav aria-label="Primary">
+      {
+        nav.map((link) => (
+          <a href={link.href} {...external(link.href)}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <a class="go" href={action.href} {...external(action.href)} data-magnetic>
+      {action.label} <Icon name="arrow" size={14} />
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 1rem var(--gutter);
+    pointer-events: none;
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    width: min(100%, var(--page));
+    height: 3.25rem;
+    padding: 0 0.5rem 0 1rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    pointer-events: auto;
+    transition:
+      background-color 0.4s var(--ease-out),
+      border-color 0.4s var(--ease-out),
+      width 0.6s var(--ease-out);
+  }
+
+  .header:global(.is-stuck) .inner {
+    width: min(100%, 760px);
+    border-color: var(--line);
+    background: color-mix(in oklab, var(--surface-sunk) 78%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  nav {
+    display: flex;
+    gap: 0.25rem;
+    margin-left: auto;
+  }
+
+  nav a {
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  nav a:hover {
+    color: var(--highlight);
+  }
+
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.25rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    background: var(--highlight);
+    color: var(--surface);
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+  }
+
+  .go:hover {
+    background: var(--primary);
+  }
+
+  @media (max-width: 600px) {
+    nav a:not(:last-child) {
+      display: none;
+    }
+
+    .inner {
+      gap: 0.75rem;
+    }
+  }
+
+  @media (max-width: 375px) {
+    .inner {
+      gap: 0.5rem;
+      padding-inline: 0;
+    }
+
+    .go {
+      padding-inline: 0.75rem;
+      white-space: nowrap;
+    }
+  }
+</style>

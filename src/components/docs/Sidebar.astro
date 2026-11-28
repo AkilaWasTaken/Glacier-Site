@@ -1,0 +1,258 @@
+---
+import config from "../../../site.config";
+import Icon from "../ui/Icon.astro";
+import Search from "../ui/Search.astro";
+import Wordmark from "../ui/Wordmark.astro";
+import { getBooks } from "../../lib/catalog";
+import { docHref, getDocs, groupBySection } from "../../lib/docs";
+
+interface Props {
+  product?: string | undefined;
+  current?: string | undefined;
+}
+
+const { product, current } = Astro.props;
+const all = await getDocs();
+const groups = product ? groupBySection(all.filter((doc) => doc.data.product === product)) : [];
+
+const switcher = (await getBooks())
+  .map((book) => {
+    const first = all.find((doc) => doc.data.product === book.id);
+    return { ...book, key: book.id, href: first ? docHref(first) : undefined };
+  })
+  .filter((book) => book.href !== undefined);
+---
+
+<nav class="sidebar" aria-label="Documentation">
+  <div class="brand">
+    <a href="/" aria-label={`${config.studio.name} home`}><Wordmark /></a>
+    <span class="mono badge">Docs</span>
+  </div>
+
+  <Search block />
+
+  <ul class="products">
+    <li>
+      <a href="/docs" aria-current={!product ? "page" : undefined}>
+        <span class="ico"><Icon name="book" size={15} /></span>
+        <span class="name">Overview</span>
+      </a>
+    </li>
+    {
+      switcher.map((item) => (
+        <li>
+          <a href={item.href} aria-current={item.key === product ? "true" : undefined}>
+            <span class="ico">
+              <Icon name={item.icon} size={15} />
+            </span>
+            <span class="name">{item.label}</span>
+            <span class="mono note">{item.note}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    groups.length > 0 && (
+      <div class="tree">
+        {groups.map((group) => (
+          <details class="group" open>
+            <summary>
+              {group.section}
+              <Icon name="chevron" size={12} />
+            </summary>
+            <ul>
+              {group.items.map((doc) => (
+                <li>
+                  <a href={docHref(doc)} aria-current={doc.id === current ? "page" : undefined}>
+                    {doc.data.label ?? doc.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="bottom">
+    <a href="/"><Icon name="home" size={14} /> Website</a>
+    <a href={config.links.discord} target="_blank" rel="noopener"><Icon name="discord" size={14} /> Discord</a>
+  </div>
+</nav>
+
+<style>
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    height: 100%;
+    padding: 1.25rem 1rem 1rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem 0.35rem 0.5rem;
+  }
+
+  .badge {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  .products {
+    display: grid;
+    gap: 2px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .products a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.42rem 0.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .products a:hover {
+    color: var(--highlight);
+    background: color-mix(in oklab, var(--accent-dark) 45%, transparent);
+  }
+
+  .products a[aria-current] {
+    color: var(--highlight);
+    background: var(--accent-dark);
+  }
+
+  .ico {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+  }
+
+  .products a[aria-current] .ico {
+    border-color: var(--secondary);
+    color: var(--primary);
+  }
+
+  .name {
+    flex: 1;
+  }
+
+  .note {
+    font-size: 0.66rem;
+    color: var(--faint);
+  }
+
+  .tree {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .group summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.2rem 0.5rem 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--faint);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .group summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .group summary:hover {
+    color: var(--muted);
+  }
+
+  .group summary :global(svg) {
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .group[open] summary :global(svg) {
+    transform: rotate(90deg);
+  }
+
+  .group ul {
+    display: grid;
+    gap: 1px;
+    margin-left: 0.5rem;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--line-soft);
+  }
+
+  .group a {
+    position: relative;
+    display: block;
+    padding: 0.34rem 0.85rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .group a:hover {
+    color: var(--highlight);
+  }
+
+  .group a[aria-current="page"] {
+    color: var(--highlight);
+    font-weight: 600;
+  }
+
+  .group a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 0.3rem;
+    bottom: 0.3rem;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+  }
+
+  .bottom {
+    display: grid;
+    gap: 2px;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .bottom a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .bottom a:hover {
+    color: var(--highlight);
+  }
+</style>

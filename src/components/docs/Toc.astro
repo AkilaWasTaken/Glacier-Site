@@ -1,0 +1,93 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const items = Astro.props.headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+{
+  items.length > 1 && (
+    <nav class="toc" aria-label="On this page" data-toc>
+      <h2 class="eyebrow">On this page</h2>
+      <ul>
+        {items.map((heading) => (
+          <li class:list={[`d${heading.depth}`]}>
+            <a href={`#${heading.slug}`} data-toc-link={heading.slug}>
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<script>
+  const toc = document.querySelector<HTMLElement>("[data-toc]");
+
+  if (toc) {
+    const links = new Map(
+      [...toc.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")].map((link) => [link.dataset.tocLink ?? "", link]),
+    );
+    const targets = [...links.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const visible = new Set<string>();
+
+    const mark = (): void => {
+      const current = targets.find((target) => visible.has(target.id)) ?? null;
+      if (!current) return;
+      links.forEach((link, id) => link.toggleAttribute("aria-current", id === current.id));
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target.id) : visible.delete(entry.target.id)));
+        mark();
+      },
+      { rootMargin: "-70px 0px -65% 0px" },
+    );
+
+    targets.forEach((target) => observer.observe(target));
+  }
+</script>
+
+<style>
+  .toc h2 {
+    margin-bottom: 0.75rem;
+    font-size: 0.7rem;
+    color: var(--faint);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.1rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  a {
+    display: block;
+    padding: 0.22rem 0;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: var(--muted);
+    transition: color 120ms var(--ease-out);
+  }
+
+  .d3 a {
+    padding-left: 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  a:hover {
+    color: var(--highlight);
+  }
+
+  a[aria-current] {
+    color: var(--primary);
+  }
+</style>

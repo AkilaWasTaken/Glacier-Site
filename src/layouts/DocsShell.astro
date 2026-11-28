@@ -1,0 +1,144 @@
+---
+import Base from "./Base.astro";
+import Sidebar from "../components/docs/Sidebar.astro";
+import Icon from "../components/ui/Icon.astro";
+import Wordmark from "../components/ui/Wordmark.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  product?: string | undefined;
+  current?: string | undefined;
+  image?: string;
+}
+
+const { title, description, product, current, image } = Astro.props;
+---
+
+<Base title={title} description={description} chrome="bare" {...(image ? { image } : {})}>
+  <div class="shell" data-shell>
+    <div class="mobilebar">
+      <a href="/" aria-label="Glacier home"><Wordmark /></a>
+      <button type="button" class="toggle" aria-expanded="false" aria-controls="docs-sidebar" data-nav-toggle>
+        <Icon name="menu" size={18} />
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+
+    <aside id="docs-sidebar" class="side" data-nav>
+      <Sidebar product={product} current={current} />
+    </aside>
+    <div class="scrim" data-nav-scrim></div>
+
+    <div class="content">
+      <slot />
+    </div>
+  </div>
+</Base>
+
+<script>
+  const shell = document.querySelector<HTMLElement>("[data-shell]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+  const scrim = document.querySelector<HTMLElement>("[data-nav-scrim]");
+
+  const setOpen = (open: boolean): void => {
+    shell?.classList.toggle("is-open", open);
+    toggle?.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+
+  toggle?.addEventListener("click", () => setOpen(!shell?.classList.contains("is-open")));
+  scrim?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+
+  const side = document.querySelector<HTMLElement>("[data-nav]");
+  const active = side?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (side && active && window.matchMedia("(min-width: 901px)").matches) {
+    side.scrollTop = active.offsetTop - side.clientHeight / 2;
+  }
+</script>
+
+<style>
+  .shell {
+    display: grid;
+    grid-template-columns: 17.5rem minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .side {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    border-right: 1px solid var(--line-soft);
+    background: var(--surface-sunk);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  .mobilebar,
+  .scrim {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mobilebar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 3.5rem;
+      padding-inline: 1rem;
+      border-bottom: 1px solid var(--line-soft);
+      background: color-mix(in oklab, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+    }
+
+    .toggle {
+      display: grid;
+      place-items: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    .side {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 60;
+      width: min(85vw, 19rem);
+      transform: translateX(-102%);
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      display: block;
+      background: rgb(8 12 18 / 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-out);
+    }
+
+    .shell:global(.is-open) .side {
+      transform: none;
+    }
+
+    .shell:global(.is-open) .scrim {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+</style>

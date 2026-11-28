@@ -1,0 +1,33 @@
+---
+import config from "../../../site.config";
+
+const { label, text } = config.about;
+---
+
+<section class="statement wrap" id="about">
+  <p class="eyebrow" data-reveal>{label}</p>
+  <p class="text" data-statement>
+    {
+      text.split(" ").map((word) => (
+        <>
+          <span class="sw">{word}</span>{" "}
+        </>
+      ))
+    }
+  </p>
+</section>
+
+<style>
+  .statement {
+    padding-block: clamp(7rem, 18vh, 12rem);
+  }
+
+  .text {
+    max-width: 26ch;
+    margin-top: 1.75rem;
+    font-size: clamp(1.9rem, 1rem + 3.4vw, 4.2rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+  }
+</style>

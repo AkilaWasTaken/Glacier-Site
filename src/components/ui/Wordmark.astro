@@ -1,0 +1,35 @@
+---
+import config from "../../../site.config";
+
+interface Props {
+  suffix?: string;
+}
+
+const { suffix } = Astro.props;
+---
+
+<span class="wordmark">
+  <img src={config.studio.icon} alt="" width="22" height="22" />
+  <span>{config.studio.shortName}{suffix && <em>{suffix}</em>}</span>
+</span>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+
+  .wordmark img {
+    flex: none;
+    object-fit: contain;
+  }
+
+  em {
+    font-style: normal;
+    color: var(--primary);
+  }
+</style>

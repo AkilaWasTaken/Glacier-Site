@@ -1,0 +1,67 @@
+---
+import config from "../../../site.config";
+import Wordmark from "./Wordmark.astro";
+
+const { links, legal, colophon } = config.footer;
+---
+
+<footer class="footer">
+  <div class="wrap row">
+    <Wordmark />
+    <nav aria-label="Footer">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <span class="mono note">&copy; {config.studio.year} {config.studio.name} · {legal}</span>
+  </div>
+  <p class="wrap colophon">{colophon}</p>
+</footer>
+
+<style>
+  .footer {
+    padding-block: 2rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  nav a {
+    font-size: 0.88rem;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  nav a:hover {
+    color: var(--highlight);
+  }
+
+  .colophon {
+    margin-top: 1.5rem;
+    max-width: 70ch;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--faint);
+  }
+
+  .note {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: var(--faint);
+  }
+
+  @media (max-width: 720px) {
+    .note {
+      margin-left: 0;
+    }
+  }
+</style>

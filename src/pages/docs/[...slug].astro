@@ -1,0 +1,27 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Docs from "../../layouts/Docs.astro";
+import { getDocs, neighbours, type Doc } from "../../lib/docs";
+import { enhance } from "../../lib/enhance";
+
+export const getStaticPaths = (async () => {
+  const docs = await getDocs();
+  return docs.map((doc) => {
+    const sameProduct = docs.filter((other) => other.data.product === doc.data.product);
+    return { params: { slug: doc.id }, props: { doc, ...neighbours(sameProduct, doc) } };
+  });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  doc: Doc;
+  prev: Doc | undefined;
+  next: Doc | undefined;
+}
+
+const { doc, prev, next } = Astro.props;
+const { headings } = await render(doc);
+const html = enhance(doc.rendered?.html ?? "");
+---
+
+<Docs doc={doc} headings={headings} prev={prev} next={next} html={html} />

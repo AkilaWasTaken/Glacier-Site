@@ -1,0 +1,153 @@
+---
+import config from "../../../site.config";
+import Words from "../ui/Words.astro";
+
+const { label, title, note, stats, entries } = config.logbook;
+const tone = (project: string): string => project.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+---
+
+<section class="log wrap" id="log">
+  <div class="side">
+    <p class="eyebrow" data-reveal>{label}</p>
+    <h2 data-lines><Words text={title} /></h2>
+    <p class="note" data-reveal>{note}</p>
+    <dl class="effort" data-reveal>
+      {
+        stats.map((item) => (
+          <div>
+            <dd data-count={item.value}>{item.value}</dd>
+            <dt>{item.label}</dt>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <ol class="entries">
+    {
+      entries.map((entry) => (
+        <li data-reveal>
+          <time class="mono">{entry.date}</time>
+          <span class:list={["tag", tone(entry.project)]}>{entry.project}</span>
+          <p>{entry.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .log {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    padding-block: clamp(6rem, 16vh, 10rem);
+  }
+
+  .side {
+    align-self: start;
+    position: sticky;
+    top: 7rem;
+  }
+
+  h2 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  .note {
+    max-width: 34ch;
+    margin-top: 1.5rem;
+    color: var(--muted);
+  }
+
+  .effort {
+    display: flex;
+    gap: 2.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .effort dd {
+    font-size: clamp(1.8rem, 1.3rem + 1.4vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .effort dt {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--faint);
+  }
+
+  .entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .entries li {
+    display: grid;
+    grid-template-columns: 5.5rem 4rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: baseline;
+    padding-block: 1.35rem;
+    border-bottom: 1px solid var(--line-soft);
+    transition: background-color 0.3s;
+  }
+
+  .entries li:hover {
+    background: linear-gradient(90deg, color-mix(in oklab, var(--accent-dark) 35%, transparent), transparent);
+  }
+
+  time {
+    font-size: 0.78rem;
+    color: var(--faint);
+  }
+
+  .tag {
+    justify-self: start;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .tag.hub {
+    color: var(--primary);
+  }
+
+  .tag.staff {
+    color: #c8b89a;
+  }
+
+  .entries p {
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 900px) {
+    .log {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .side {
+      position: static;
+    }
+
+    .entries li {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+    }
+
+    .entries p {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

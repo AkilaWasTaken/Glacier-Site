@@ -1,0 +1,514 @@
+---
+import type { MarkdownHeading } from "astro";
+import DocsShell from "./DocsShell.astro";
+import Toc from "../components/docs/Toc.astro";
+import { bookFor, docHref, type Doc } from "../lib/docs";
+
+interface Props {
+  doc: Doc;
+  headings: MarkdownHeading[];
+  prev: Doc | undefined;
+  next: Doc | undefined;
+  html: string;
+}
+
+const { doc, headings, prev, next, html } = Astro.props;
+const words = (doc.body ?? "").split(/s+/).length;
+const minutes = Math.max(1, Math.round(words / 220));
+const { title, description, product, section } = doc.data;
+const book = await bookFor(product);
+---
+
+<DocsShell title={`${title} · ${book.label}`} description={description} product={product} current={doc.id} image={`/og/docs/${doc.id}.png`}>
+  <div class="page">
+    <article class="main">
+      <header class="intro">
+        <div class="toolbar">
+          <p class="crumbs">{book.label} <span>/</span> {section}</p>
+          <div class="tools">
+            <span class="mono read">{minutes} min read</span>
+            <button type="button" class="tool" data-copy-page={`/docs/${doc.id}.md`}>Copy page</button>
+            <a class="tool" href={`/docs/${doc.id}.md`} target="_blank" rel="noopener">Markdown</a>
+          </div>
+        </div>
+        <h1>{title}</h1>
+        <p class="lede">{description}</p>
+      </header>
+      <div class="prose" data-prose set:html={html} />
+      <nav class="pager" aria-label="Pagination">
+        {
+          prev ? (
+            <a href={docHref(prev)} class="prev">
+              <span class="mono">← Previous</span>
+              {prev.data.title}
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a href={docHref(next)} class="next">
+              <span class="mono">Next →</span>
+              {next.data.title}
+            </a>
+          )
+        }
+      </nav>
+    </article>
+
+    <aside class="aside">
+      <div class="aside-inner">
+        <Toc headings={headings} />
+      </div>
+    </aside>
+  </div>
+</DocsShell>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-page]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const text = await fetch(button.dataset.copyPage ?? "").then((response) => response.text());
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+      window.setTimeout(() => (button.textContent = "Copy page"), 1600);
+    });
+  });
+
+  document.querySelectorAll<HTMLPreElement>("[data-prose] pre.astro-code").forEach((pre) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy";
+    button.textContent = "Copy";
+    button.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(pre.querySelector("code")?.innerText ?? "");
+      button.textContent = "Copied";
+      window.setTimeout(() => (button.textContent = "Copy"), 1600);
+    });
+    const frame = document.createElement("div");
+    frame.className = "code-frame";
+    pre.replaceWith(frame);
+    frame.append(pre, button);
+  });
+
+</script>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 46rem) 13rem;
+    justify-content: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .main {
+    min-width: 0;
+    padding-block: clamp(2.5rem, 7vh, 4.5rem) 5rem;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .crumbs {
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .read {
+    margin-right: 0.5rem;
+    font-size: 0.72rem;
+    color: var(--faint);
+  }
+
+  .tool {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .tool:hover {
+    color: var(--highlight);
+    border-color: var(--secondary);
+  }
+
+  .crumbs span {
+    margin-inline: 0.35rem;
+    color: var(--faint);
+  }
+
+  h1 {
+    margin-top: 0.85rem;
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  .lede {
+    max-width: 58ch;
+    margin-top: 0.85rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .intro {
+    padding-bottom: 2rem;
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .aside-inner {
+    position: sticky;
+    top: 0;
+    max-height: 100dvh;
+    overflow-y: auto;
+    padding-block: clamp(2.5rem, 7vh, 4.5rem) 2rem;
+    scrollbar-width: none;
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 4.5rem;
+  }
+
+  .pager a {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    font-weight: 600;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+
+  .pager a:hover {
+    border-color: var(--secondary);
+    background: var(--surface-sunk);
+  }
+
+  .pager .mono {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--faint);
+  }
+
+  .pager .next {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  @media (max-width: 1200px) {
+    .page {
+      grid-template-columns: minmax(0, 46rem);
+    }
+
+    .aside {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  .prose {
+    color: color-mix(in oklab, var(--highlight) 88%, var(--muted));
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+
+  .prose > * + * {
+    margin-top: 1.1rem;
+  }
+
+  .prose h2 {
+    position: relative;
+    margin-top: 3.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line-soft);
+    font-size: var(--step-2);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    color: var(--highlight);
+  }
+
+  .prose > h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .prose h3 {
+    position: relative;
+    margin-top: 2.25rem;
+    font-size: var(--step-1);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--highlight);
+  }
+
+  .prose h4 {
+    margin-top: 1.75rem;
+    font-size: 1rem;
+    color: var(--highlight);
+  }
+
+  .prose .anchor {
+    position: absolute;
+    left: -1.25rem;
+    color: var(--faint);
+    font-weight: 400;
+    opacity: 0;
+    transition: opacity 120ms var(--ease-out);
+  }
+
+  .prose :is(h2, h3):hover .anchor,
+  .prose .anchor:focus-visible {
+    opacity: 1;
+  }
+
+  .prose a:not(.anchor) {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--primary) 40%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .prose a:not(.anchor):hover {
+    text-decoration-color: var(--primary);
+  }
+
+  .prose strong {
+    color: var(--highlight);
+    font-weight: 650;
+  }
+
+  .prose :not(pre) > code {
+    padding: 0.12em 0.4em;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface-sunk);
+    font-size: 0.84em;
+    color: var(--highlight);
+    overflow-wrap: anywhere;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.3rem;
+  }
+
+  .prose li + li {
+    margin-top: 0.4rem;
+  }
+
+  .prose ul li::marker {
+    color: var(--secondary);
+  }
+
+  .prose .callout {
+    position: relative;
+    padding: 1rem 1.15rem 1rem 1.15rem;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    background: var(--surface-sunk);
+    --tone: var(--primary);
+  }
+
+  .prose .callout::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 0.9rem;
+    bottom: 0.9rem;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--tone);
+  }
+
+  .prose .callout-warning,
+  .prose .callout-caution {
+    --tone: #d9b37a;
+    background: color-mix(in oklab, #d9b37a 6%, var(--surface-sunk));
+  }
+
+  .prose .callout-tip {
+    --tone: #7fd1a8;
+  }
+
+  .prose .callout > * + * {
+    margin-top: 0.5rem;
+  }
+
+  .prose .callout-title {
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    color: var(--tone);
+  }
+
+  .prose ol {
+    counter-reset: step;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .prose ol > li {
+    position: relative;
+    padding-left: 2.5rem;
+    counter-increment: step;
+  }
+
+  .prose ol > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface-sunk);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--primary);
+  }
+
+  .prose ol > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(0.8rem - 0.5px);
+    top: 1.9rem;
+    bottom: -0.5rem;
+    width: 1px;
+    background: var(--line-soft);
+  }
+
+  .prose ol > li + li {
+    margin-top: 0.85rem;
+  }
+
+  .prose blockquote {
+    padding: 0.9rem 1.15rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--primary);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: color-mix(in oklab, var(--accent-dark) 30%, transparent);
+    color: var(--highlight);
+  }
+
+  .prose blockquote > * + * {
+    margin-top: 0.6rem;
+  }
+
+  .prose hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin-block: 2.5rem;
+  }
+
+  .prose .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .prose th {
+    padding: 0.65rem 0.9rem;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--surface-sunk);
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  .prose td {
+    padding: 0.65rem 0.9rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .prose tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .prose td code {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  .prose .code-frame {
+    position: relative;
+  }
+
+  .prose pre.astro-code[data-language]::before {
+    content: attr(data-language);
+    position: absolute;
+    top: 0.55rem;
+    right: 0.8rem;
+    font-size: 0.68rem;
+    color: var(--faint);
+    text-transform: lowercase;
+  }
+
+  .prose .copy {
+    position: absolute;
+    right: 0.55rem;
+    bottom: 0.55rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity 140ms var(--ease-out), color 140ms var(--ease-out);
+  }
+
+  .prose .code-frame:hover .copy,
+  .prose .copy:focus-visible {
+    opacity: 1;
+  }
+
+  .prose .copy:hover {
+    color: var(--highlight);
+  }
+
+  @media (hover: none) {
+    .prose .copy {
+      opacity: 1;
+    }
+  }
+</style>

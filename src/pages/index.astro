@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Api from "../components/home/Api.astro";
+import Approach from "../components/home/Approach.astro";
+import Cta from "../components/home/Cta.astro";
+import Hero from "../components/home/Hero.astro";
+import Logbook from "../components/home/Logbook.astro";
+import Marquee from "../components/home/Marquee.astro";
+import Products from "../components/home/Products.astro";
+import Statement from "../components/home/Statement.astro";
+---
+
+<Base>
+  <Hero />
+  <Statement />
+  <Approach />
+  <Products />
+  <Marquee />
+  <Logbook />
+  <Api />
+  <Cta />
+</Base>
+
+<script>
+  import { initMotion } from "../scripts/motion";
+
+  initMotion();
+</script>

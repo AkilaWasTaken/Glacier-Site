@@ -1,0 +1,124 @@
+name: GlacierHub
+version: "2.0.1"
+order: 1
+icon: hub
+tagline: "The lobby plugin"
+summary: "Server selector, queue, cosmetics, parkour, a points shop, friends and vote parties. Everything a hub server runs, in one JAR."
+docsBlurb: "Navigator, queue, cosmetics, parkour, Points and more."
+
+console:
+  title: "lobby-01 · console"
+  lines:
+    - log: "[12:04:51 INFO] [GlacierHub] Enabling GlacierHub v2.0.1"
+    - log: "[12:04:51 INFO] [GlacierHub] Storage backend: sqlite"
+    - cmd: "glacierhub status"
+    - out: "✦ GlacierHub » 22/22 modules running"
+    - cmd: "glacierhub reload queue"
+    - out: "✔ Reloaded queue."
+    - cmd: "pointsadmin give Steve 500"
+    - out: "✔ Gave 500 Points to Steve (new balance: 1250)."
+    - cmd: "maintenance status"
+    - out: "Maintenance mode is currently DISABLED."
+
+stats:
+  commands: 19
+  apiHooks: 13
+  events: 9
+
+highlights:
+  - "Native priority queue with live positions"
+  - "34 cosmetics across hats, wings, pets and effects"
+  - "Parkour courses built in-game, with leaderboards"
+  - "Points currency and a GUI shop"
+  - "Pearl Dash, double jump, PvP mode, player hider"
+  - "Crash-safe inventory recovery"
+
+modules:
+  - id: core
+    name: "Core"
+    status: core
+    summary: "Admin command, module menu, status and per-module reload."
+  - id: navigator
+    name: "Navigator"
+    status: improved
+    summary: "Server selector GUI over ajQueue, the built-in queue or BungeeCord."
+  - id: queue
+    name: "Queue"
+    status: new
+    summary: "Holds players until the target has room. Ranks can jump ahead."
+  - id: cosmetics
+    name: "Cosmetics"
+    status: new
+    summary: "Hats, wings, trails, pets, gadgets and kill effects. 34 included."
+  - id: points
+    name: "Points"
+    status: new
+    summary: "A server currency the shop, parkour and votes can pay into."
+  - id: shop
+    name: "Shop"
+    status: new
+    summary: "Spend Points on one-time unlocks or repeatable command rewards."
+  - id: parkour
+    name: "Parkour"
+    status: new
+    summary: "Courses built in-game. Timed runs, checkpoints, personal bests."
+  - id: leaderboards
+    name: "Leaderboards"
+    status: new
+    summary: "Top balances, top voters and fastest course times with heads."
+  - id: friends
+    name: "Friends"
+    status: new
+    summary: "Requests, a friends list and teleporting with /f."
+  - id: voterewards
+    name: "Vote Rewards"
+    status: new
+    summary: "Votifier payouts, offline votes and a server-wide Vote Party."
+  - id: rewards
+    name: "Rewards"
+    status: new
+    summary: "Daily login streaks with rewards on the days you choose."
+  - id: social
+    name: "Social"
+    status: new
+    summary: "/msg, /reply and /report that pings online staff."
+  - id: customgui
+    name: "Custom GUI"
+    status: new
+    summary: "Menus defined in YAML, opened with /gui."
+  - id: maintenance
+    name: "Maintenance"
+    status: new
+    summary: "Staff-only mode with its own kick message and MOTD."
+  - id: announcer
+    name: "Announcer"
+    status: new
+    summary: "Timed chat announcements, in order or shuffled."
+  - id: utilities
+    name: "Utilities"
+    status: improved
+    summary: "Pearl Dash, double jump, fly, speed, PvP mode, hider, void rescue."
+  - id: protections
+    name: "Protections"
+    status: improved
+    summary: "No building, damage, hunger, drops or weather. Locks the time."
+  - id: spawn
+    name: "Spawn"
+    status: improved
+    summary: "Join and respawn teleports, /spawn with warmup and cooldown."
+  - id: customitems
+    name: "Custom Items"
+    status: improved
+    summary: "Hotbar items that run commands, each with a cooldown."
+  - id: scoreboard
+    name: "Scoreboard"
+    status: improved
+    summary: "Flicker-free sidebar with placeholder support."
+  - id: tab
+    name: "Tab"
+    status: improved
+    summary: "Tab header and footer, animated through frames if you like."
+  - id: chatformat
+    name: "Chat Format"
+    status: improved
+    summary: "Chat formats per rank and per world."
