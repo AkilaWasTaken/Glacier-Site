@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getBooks } from "../../lib/catalog";
+import { docHref, getDocs } from "../../lib/docs";
+
+export const getStaticPaths = (async () => {
+  const docs = await getDocs();
+  const books = await getBooks();
+  return books.flatMap((book) => {
+    const first = docs.find((doc) => doc.data.product === book.id);
+    if (!first) return [];
+    const target = docHref(first);
+    const names = new Set([book.id, `glacier${book.id}`, book.label.toLowerCase()]);
+    return [...names].map((name) => ({ params: { book: name }, props: { target } }));
+  });
+}) satisfies GetStaticPaths;
+
+const { target } = Astro.props as { target: string };
+return Astro.redirect(target, 308);
+---

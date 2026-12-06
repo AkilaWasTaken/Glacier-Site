@@ -1,0 +1,154 @@
+---
+import config from "../../../site.config";
+import Words from "../ui/Words.astro";
+
+const { label, title, items } = config.rules;
+---
+
+<section class="approach" id="approach" data-approach>
+  <div class="pin" data-approach-pin>
+    <div class="wrap head">
+      <p class="eyebrow" data-reveal>{label}</p>
+      <h2 data-lines><Words text={title} /></h2>
+      <div class="progress" aria-hidden="true"><i data-approach-bar></i></div>
+    </div>
+
+    <div class="viewport">
+      <ol class="track" data-approach-track>
+        {
+          items.map((item, i) => (
+            <li class="panel">
+              <span class="num">{i + 1}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              <code>{item.detail}</code>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .approach {
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .pin {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(2.5rem, 6vh, 4rem);
+    min-height: 100svh;
+    padding-block: clamp(5rem, 12vh, 8rem);
+    overflow: hidden;
+  }
+
+  .head {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  h2 {
+    font-size: clamp(2.3rem, 1.2rem + 4.4vw, 5.4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  .progress {
+    width: min(100%, 18rem);
+    height: 2px;
+    margin-top: 0.5rem;
+    background: var(--line-soft);
+    overflow: hidden;
+  }
+
+  .progress i {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  .track {
+    display: flex;
+    gap: 1.25rem;
+    width: max-content;
+    margin: 0;
+    padding: 0 var(--gutter) 0 max(var(--gutter), calc((100vw - var(--page)) / 2));
+    list-style: none;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    width: clamp(18rem, 30vw, 26rem);
+    min-height: clamp(20rem, 46vh, 26rem);
+    padding: 1.75rem;
+    border: 1px solid var(--line-soft);
+    border-radius: 18px;
+    background: var(--surface-sunk);
+    transition: border-color 0.3s;
+  }
+
+  .panel:hover {
+    border-color: var(--line-strong);
+  }
+
+  .num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 3.4rem;
+    line-height: 1;
+    color: var(--secondary);
+  }
+
+  h3 {
+    margin-top: auto;
+    padding-top: 3rem;
+    font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+  }
+
+  .panel p {
+    margin-top: 0.85rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  code {
+    align-self: flex-start;
+    margin-top: 1.5rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 0.74rem;
+    color: var(--secondary);
+  }
+
+  @media (max-width: 900px) {
+    .pin {
+      min-height: 0;
+    }
+
+    .progress {
+      display: none;
+    }
+
+    .viewport {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .panel {
+      width: min(80vw, 22rem);
+      scroll-snap-align: start;
+    }
+  }
+</style>

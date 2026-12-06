@@ -1,0 +1,58 @@
+name: GlacierReports
+version: "1.0.0"
+order: 4
+icon: flag
+tagline: "Network-wide player reports"
+summary: "Players report from a menu of everyone online. Staff on any server get the alert, claim the case and close it with a reason the reporter can read. Runs on the proxy only."
+docsBlurb: "Report menus, a staff case queue, escalation and chat evidence, from the proxy."
+
+console:
+  title: "proxy-eu-1 · console"
+  lines:
+    - log: "[18:02:11 INFO] [glacierreports]: GlacierReports 1.0.0 is running on Velocity as proxy 'eu-1' with MySQL storage."
+    - out: "[REPORT] Alex reported Steve » Cheating (eu-1 / survival)"
+    - out: "[REPORT] Sam reported Steve » Cheating (eu-1 / survival)"
+    - out: "[REPORT] #41 on Steve is now ⚠ Urgent"
+    - cmd: "glacierreports claim 41"
+    - warn: "✖ Only players can run this command."
+    - cmd: "glacierreports status"
+    - out: "✦ GlacierReports 1.0.0 » Velocity, proxy eu-1, MySQL, 5/6 modules"
+
+stats:
+  commands: 2
+  apiHooks: 1
+  events: 0
+
+highlights:
+  - "Chest menus drawn by the proxy, Bedrock forms on WaterdogPE, clickable chat for the rest"
+  - "One queue for every server, and for every proxy with MySQL"
+  - "Claims that two moderators can't take at once, and supervisor overrides"
+  - "Auto-escalation when several players report the same person"
+  - "The reported player's recent chat attached to the case for staff"
+  - "Reporters hear back without ever seeing who handled it"
+
+modules:
+  - id: core
+    name: "Core"
+    status: core
+    summary: "Help, the module menu, status and reload. Always on."
+  - id: reports
+    name: "Reports"
+    status: improved
+    summary: "The player list, reasons, review screen and /report mine."
+  - id: staff
+    name: "Staff"
+    status: improved
+    summary: "The case queue, claims, decisions, notes, priority and stats."
+  - id: alerts
+    name: "Alerts"
+    status: improved
+    summary: "Staff alerts, reporter updates and the join summary."
+  - id: chatlog
+    name: "Chat Log"
+    status: new
+    summary: "Keeps recent chat in memory and attaches it to new reports."
+  - id: discord
+    name: "Discord"
+    status: new
+    summary: "Posts reports and decisions to a webhook."

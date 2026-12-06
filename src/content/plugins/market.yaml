@@ -1,0 +1,68 @@
+name: GlacierMarket
+version: "1.0.0"
+order: 3
+icon: gavel
+tagline: "The black market plugin"
+summary: "Scheduled auctions with random lots, held bids, auto-bidding and NPCs. Players bid in a live menu and nobody can bid money they don't have."
+docsBlurb: "Scheduled auctions, held bids, NPCs and an in-game editor."
+
+console:
+  title: "survival-01 · console"
+  lines:
+    - log: "[20:00:00 INFO] [GlacierMarket] Enabling GlacierMarket v1.0.0"
+    - log: "[20:00:00 INFO] [GlacierMarket] Storage backend: sqlite."
+    - cmd: "bm start example"
+    - out: "✔ Opened Midnight Market."
+    - out: "✦ Lot 2/4 » ?x Mystery Lot"
+    - out: "» Alex bid 4,200 coins."
+    - out: "» Steve bid 4,400 coins (auto)."
+    - out: "✔ The mystery lot was Smuggled Crate. Steve took it for 4,400 coins."
+    - cmd: "bm stop weekend"
+    - warn: "✖ weekend isn't running."
+
+stats:
+  commands: 8
+  apiHooks: 4
+  events: 7
+
+highlights:
+  - "Bids are held when placed and refunded the moment you're outbid"
+  - "Auto-bid, buy-now prices and hidden reserves"
+  - "Weighted random lots, mystery lots and per-player win limits"
+  - "Cron or interval schedules with server-wide countdowns"
+  - "Entrance, exit and auctioneer NPCs with no NPC plugin"
+  - "Fair bids across Vault, PlayerPoints, levels and items"
+
+modules:
+  - id: core
+    name: "Core"
+    status: core
+    summary: "Help, module GUI, status and reload. Always on."
+  - id: auctions
+    name: "Auctions"
+    status: new
+    summary: "Sessions, lot draws, held bids, auto-bid and the bidding menu."
+  - id: scheduler
+    name: "Scheduler"
+    status: new
+    summary: "Cron expressions or intervals, with countdown warnings."
+  - id: editor
+    name: "Editor"
+    status: new
+    summary: "Build auctions, lots and rewards from a menu."
+  - id: venue
+    name: "Venue"
+    status: new
+    summary: "Spawn points, a live display stand and clickable NPCs."
+  - id: claims
+    name: "Claims"
+    status: new
+    summary: "A claim box for winnings that didn't fit or came in offline."
+  - id: history
+    name: "History"
+    status: new
+    summary: "Every sale, purchases per player and a top buyers board."
+  - id: discord
+    name: "Discord"
+    status: new
+    summary: "Webhook posts when auctions open and lots sell."

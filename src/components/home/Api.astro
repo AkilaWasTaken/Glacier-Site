@@ -1,0 +1,383 @@
+---
+import { Code } from "astro:components";
+import config from "../../../site.config";
+import { fill, getTotals } from "../../lib/catalog";
+import { frostedSteel } from "../../lib/shiki-theme";
+import Icon from "../ui/Icon.astro";
+import Words from "../ui/Words.astro";
+
+const { api } = config;
+const totals = await getTotals();
+---
+
+<section class="api wrap" id="api">
+  <div class="text">
+    <p class="eyebrow" data-reveal>{api.label}</p>
+    <h2 data-lines><Words text={api.title} /></h2>
+    <p class="lede" data-reveal>{api.lede}</p>
+    <dl class="facts" data-reveal>
+      {
+        api.facts.map((fact) => {
+          const value = fill(fact.value, totals);
+          return (
+            <div>
+              <dd data-count={value}>{value}</dd>
+              <dt class="mono">{fact.label}</dt>
+            </div>
+          );
+        })
+      }
+    </dl>
+    <div class="links" data-reveal>
+      {
+        api.links.map((link) => (
+          <a href={link.href}>
+            {link.label} <Icon name="arrow" />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="ide" data-reveal data-ide>
+    <div class="chrome">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="tabs" role="tablist" aria-label="Code samples">
+        {
+          api.samples.map((sample, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`api-tab-${i}`}
+              aria-controls={`api-panel-${i}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              {sample.file}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="panels">
+      {
+        api.samples.map((sample, i) => (
+          <div role="tabpanel" id={`api-panel-${i}`} aria-labelledby={`api-tab-${i}`} hidden={i !== 0}>
+            <Code code={sample.code} lang={sample.lang} theme={frostedSteel} />
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="stream" aria-label="Example event stream">
+      <div class="stream-head mono">
+        <span class="live"></span>
+        events
+        <span class="hint">example</span>
+      </div>
+      <ul class="mono" data-stream data-events={JSON.stringify(api.events)}>
+        {
+          api.events.slice(0, 3).map(([name, args]) => (
+            <li>
+              <b>{name}</b> <span>{args}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+
+  const ide = document.querySelector<HTMLElement>("[data-ide]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (ide) {
+    const tabs = [...ide.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+
+    const reveal = (panel: HTMLElement): void => {
+      if (reduced) return;
+      gsap.fromTo(
+        panel.querySelectorAll(".line"),
+        { autoAlpha: 0, x: -10 },
+        { autoAlpha: 1, x: 0, duration: 0.5, ease: "power3.out", stagger: 0.035, overwrite: true },
+      );
+    };
+
+    const activate = (target: HTMLButtonElement, focus: boolean): void => {
+      tabs.forEach((tab) => {
+        const selected = tab === target;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(tab.getAttribute("aria-controls") ?? "");
+        if (!panel) return;
+        panel.hidden = !selected;
+        if (selected) reveal(panel);
+      });
+      if (focus) target.focus();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab, false));
+      tab.addEventListener("keydown", (event) => {
+        const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (step === 0) return;
+        event.preventDefault();
+        const next = tabs[(index + step + tabs.length) % tabs.length];
+        if (next) activate(next, true);
+      });
+    });
+
+    const list = ide.querySelector<HTMLUListElement>("[data-stream]");
+    const events = JSON.parse(list?.dataset.events ?? "[]") as [string, string][];
+    let cursor = 3;
+    let timer = 0;
+
+    const push = (): void => {
+      if (!list || events.length === 0) return;
+      const [name, args] = events[cursor % events.length] ?? ["", ""];
+      cursor += 1;
+      const item = document.createElement("li");
+      const label = document.createElement("b");
+      label.textContent = name;
+      const detail = document.createElement("span");
+      detail.textContent = args;
+      item.append(label, " ", detail);
+      list.prepend(item);
+      gsap.from(item, { autoAlpha: 0, y: -12, duration: 0.6, ease: "expo.out" });
+      while (list.children.length > 4) list.lastElementChild?.remove();
+    };
+
+    if (!reduced) {
+      new IntersectionObserver(([entry]) => {
+        window.clearInterval(timer);
+        if (entry?.isIntersecting) {
+          const panel = ide.querySelector<HTMLElement>('[role="tabpanel"]:not([hidden])');
+          if (panel && !ide.dataset.seen) {
+            ide.dataset.seen = "true";
+            reveal(panel);
+          }
+          timer = window.setInterval(push, 1900);
+        }
+      }).observe(ide);
+    }
+  }
+</script>
+
+<style>
+  .api {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: center;
+    padding-block: clamp(6rem, 16vh, 11rem);
+  }
+
+  h2 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  .lede {
+    max-width: 42ch;
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 2.5rem;
+    margin-top: 2.25rem;
+  }
+
+  .facts dd {
+    font-size: clamp(2rem, 1.4rem + 1.6vw, 2.8rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .facts dt {
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
+    color: var(--faint);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    color: var(--primary);
+    transition: gap 0.3s var(--ease-out);
+  }
+
+  .links a:hover {
+    gap: 0.8rem;
+  }
+
+  .ide {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface-sunk);
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 6%, transparent) inset,
+      0 50px 120px -60px rgb(0 0 0 / 0.9);
+  }
+
+  .ide::before {
+    content: "";
+    position: absolute;
+    inset: -40% -20% auto auto;
+    width: 60%;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--secondary) 18%, transparent), transparent);
+    pointer-events: none;
+  }
+
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 0.9rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  [role="tab"] {
+    position: relative;
+    padding: 0.95rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--faint);
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+
+  [role="tab"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0.9rem -1px;
+    height: 1px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  [role="tab"]:hover {
+    color: var(--muted);
+  }
+
+  [role="tab"][aria-selected="true"] {
+    color: var(--highlight);
+  }
+
+  [role="tab"][aria-selected="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .panels {
+    min-height: 19rem;
+  }
+
+  .panels :global(pre.astro-code) {
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    padding: 1.4rem 1.5rem;
+    font-size: 0.8rem;
+  }
+
+  .stream {
+    border-top: 1px solid var(--line-soft);
+    background: color-mix(in oklab, var(--surface) 60%, transparent);
+  }
+
+  .stream-head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1.25rem 0.2rem;
+    font-size: 0.7rem;
+    color: var(--faint);
+  }
+
+  .live {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #7fd1a8;
+    box-shadow: 0 0 10px #7fd1a8;
+  }
+
+  .hint {
+    margin-left: auto;
+  }
+
+  .stream ul {
+    display: grid;
+    gap: 0.15rem;
+    height: 6.4rem;
+    margin: 0;
+    padding: 0.4rem 1.25rem 1rem;
+    list-style: none;
+    overflow: hidden;
+    font-size: 0.74rem;
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+
+  .stream li {
+    white-space: nowrap;
+  }
+
+  .stream b {
+    font-weight: 500;
+    color: var(--primary);
+  }
+
+  .stream span {
+    color: var(--faint);
+  }
+
+  @media (max-width: 1000px) {
+    .api {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

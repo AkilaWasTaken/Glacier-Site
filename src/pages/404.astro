@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/ui/Icon.astro";
+import { docHref, getDocs } from "../lib/docs";
+
+const docs = await getDocs();
+const pages = docs.map(docHref);
+const books: Record<string, string> = {};
+for (const doc of docs) books[doc.data.product] ??= docHref(doc);
+---
+
+<Base title="Not found">
+  <section class="wrap lost">
+    <p class="eyebrow">404</p>
+    <h1>That page melted.</h1>
+    <p>The link may be from an older release. Search the docs or head back to the start.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="/docs">Documentation <Icon name="arrow" /></a>
+      <a class="btn btn-ghost" href="/">Home</a>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ pages, books }}>
+  (() => {
+    const path = location.pathname.toLowerCase().replace(/\.html$/, "").replace(/\/+$/, "");
+    const parts = path.split("/").filter(Boolean);
+    if (parts[0] !== "docs") parts.unshift("docs");
+    if (parts[1]) parts[1] = parts[1].replace(/^glacier-?/, "");
+    const guess = "/" + parts.join("/");
+    const target = pages.includes(guess) ? guess : books[parts[1]];
+    if (target && target !== location.pathname) location.replace(target + location.hash);
+  })();
+</script>
+
+<style>
+  .lost {
+    min-height: calc(100dvh - var(--header-h));
+    display: grid;
+    align-content: center;
+    gap: 1rem;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  p:not(.eyebrow) {
+    max-width: 44ch;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+</style>

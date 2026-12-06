@@ -1,0 +1,244 @@
+---
+import config from "../../../site.config";
+import DocsShell from "../../layouts/DocsShell.astro";
+import Icon from "../../components/ui/Icon.astro";
+import { getBooks } from "../../lib/catalog";
+import { docHref, getDocs } from "../../lib/docs";
+import { inlineCode } from "../../lib/text";
+
+const docs = await getDocs();
+const books = (await getBooks()).map((book) => {
+  const own = docs.filter((doc) => doc.data.product === book.id);
+  return { ...book, count: own.length, href: own[0] ? docHref(own[0]) : undefined };
+}).filter((book) => book.count > 0);
+
+const { title, lede, quickStart, popular } = config.docs;
+---
+
+<DocsShell title="Documentation" description={lede}>
+  <div class="page">
+    <header>
+      <p class="crumbs">Documentation</p>
+      <h1>{title}</h1>
+      <p class="lede">
+        {lede} Press <kbd>Ctrl</kbd> <kbd>K</kbd> to search.
+      </p>
+    </header>
+
+    <div class="books">
+      {
+        books.map((book) => (
+          <a class="book" href={book.href}>
+            <span class="ico">
+              <Icon name={book.icon} size={18} />
+            </span>
+            <strong>{book.label}</strong>
+            <span class="blurb">{book.blurb}</span>
+            <span class="mono count">{book.count} pages →</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <section class="quick">
+      <h2>Quick start</h2>
+      <ol>
+        {
+          quickStart.map((step) => (
+            <li>
+              <strong>{step.title}</strong>
+              <span set:html={inlineCode(step.body)} />
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="popular">
+      <h2>Popular</h2>
+      <ul>
+        {
+          popular.map((item) => (
+            <li>
+              <a href={item.href}>
+                {item.label}
+                <Icon name="arrow" size={14} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</DocsShell>
+
+<style>
+  .page {
+    max-width: 62rem;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 8vh, 5rem) clamp(1.25rem, 4vw, 3.5rem) 5rem;
+  }
+
+  .crumbs {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin-top: 0.85rem;
+    font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+
+  .lede {
+    max-width: 56ch;
+    margin-top: 1rem;
+    font-size: var(--step-1);
+    color: var(--muted);
+  }
+
+  .books {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .book {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.4rem;
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    background: var(--surface-sunk);
+    transition: border-color 0.25s, transform 0.4s var(--ease-out);
+  }
+
+  .book:hover {
+    border-color: var(--secondary);
+    transform: translateY(-3px);
+  }
+
+  .ico {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-bottom: 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--primary);
+  }
+
+  strong {
+    font-size: 1.1rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .blurb {
+    flex: 1;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .count {
+    margin-top: 0.75rem;
+    font-size: 0.72rem;
+    color: var(--faint);
+  }
+
+  .quick {
+    margin-top: 3.5rem;
+  }
+
+  .quick h2,
+  .popular h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .quick ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .quick li {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1.25rem 1.25rem 1.4rem;
+    border-top: 1px solid var(--line);
+    counter-increment: step;
+  }
+
+  .quick li::before {
+    content: counter(step);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--secondary);
+  }
+
+  .quick strong {
+    font-weight: 650;
+  }
+
+  .quick span {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .quick :global(code) {
+    padding: 0.05em 0.35em;
+    border: 1px solid var(--line-soft);
+    border-radius: 4px;
+    font-size: 0.82em;
+    color: var(--highlight);
+  }
+
+  .popular {
+    margin-top: 3.5rem;
+  }
+
+  .popular ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+    margin-top: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .popular a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .popular a:hover {
+    color: var(--highlight);
+  }
+
+  @media (max-width: 860px) {
+    .books,
+    .quick ol,
+    .popular ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

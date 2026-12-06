@@ -1,0 +1,354 @@
+---
+import config from "../../../site.config";
+import Icon from "../ui/Icon.astro";
+import Words from "../ui/Words.astro";
+
+const { hero } = config;
+---
+
+<section class="hero" data-hero>
+  <div class="landscape" aria-hidden="true">
+    <div class="terrain" data-hero-terrain>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/glacier-hero-small.webp" />
+        <img
+          src="/glacier-hero.webp"
+          srcset="/glacier-hero-small.webp 900w, /glacier-hero.webp 2200w"
+          sizes="100vw"
+          alt=""
+          width="2200"
+          height="1650"
+          fetchpriority="high"
+        />
+      </picture>
+      <div class="prop" data-hero-prop>
+        <canvas data-igloo></canvas>
+        <img src="/glacier-igloo.webp" alt="" width="640" height="464" />
+      </div>
+    </div>
+  </div>
+
+  <div class="copy wrap">
+    <p class="tag mono">
+      <span class="dot"></span>
+      {hero.eyebrow}
+    </p>
+    <h1><Words text={hero.title} /></h1>
+    <div class="row">
+      <p class="lede">{hero.lede}</p>
+      <div class="actions">
+        <a class="btn btn-solid" href={hero.primary.href} data-magnetic>{hero.primary.label} <Icon name="arrow" /></a>
+        <a class="btn btn-ghost" href={hero.secondary.href} data-magnetic>{hero.secondary.label}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot wrap mono">
+    <span>{hero.footLeft}</span>
+    <span class="scroll"><i></i>Scroll</span>
+    <span>{hero.footRight}</span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: min(100svh, 48rem);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .landscape {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .terrain {
+    position: absolute;
+    inset: -3rem 0 0;
+  }
+
+  .terrain picture {
+    display: block;
+    height: 100%;
+  }
+
+  .terrain picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 64%;
+  }
+
+  .prop {
+    position: absolute;
+    top: 4.5rem;
+    left: 50%;
+    z-index: 1;
+    translate: -50% 0;
+    isolation: isolate;
+    width: clamp(16rem, 29vw, 24rem);
+    aspect-ratio: 40 / 29;
+    filter: brightness(0.87);
+  }
+
+  .prop img,
+  .prop canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .prop canvas {
+    visibility: hidden;
+  }
+
+  .prop canvas[data-ready] {
+    visibility: visible;
+  }
+
+  .prop canvas[data-ready] + img {
+    visibility: hidden;
+  }
+
+  .prop::before {
+    content: "";
+    position: absolute;
+    inset: auto 8% 12%;
+    z-index: -1;
+    height: 19%;
+    background: radial-gradient(ellipse, rgb(9 19 29 / 65%), transparent 70%);
+  }
+
+  .terrain::after {
+    content: "";
+    position: absolute;
+    inset: 3rem 0 0;
+    background:
+      linear-gradient(
+        to bottom,
+        rgb(17 26 37 / 92%),
+        rgb(17 26 37 / 82%) 4rem,
+        transparent 30%,
+        transparent 48%,
+        rgb(21 31 44 / 45%) 70%,
+        var(--surface) 97%
+      ),
+      linear-gradient(to right, rgb(21 31 44 / 98%), rgb(21 31 44 / 88%) 30%, rgb(21 31 44 / 73%) 49%, transparent 81%);
+  }
+
+  .copy {
+    align-self: end;
+    padding-block: clamp(12rem, 27svh, 16rem) clamp(2.5rem, 7svh, 4.5rem);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--primary);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 12px var(--primary);
+  }
+
+  h1 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.75rem, 1.25rem + 3.8vw, 5.75rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .lede {
+    max-width: 52ch;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--primary);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line-soft);
+    color: var(--faint);
+    font-size: 0.72rem;
+  }
+
+  .scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .scroll i {
+    position: relative;
+    width: 1px;
+    height: 18px;
+    background: var(--line-strong);
+    overflow: hidden;
+  }
+
+  .scroll i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--primary);
+    transform: translateY(-100%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll i::after {
+      animation: drip 2.2s var(--ease-out) infinite;
+    }
+  }
+
+  @keyframes drip {
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  @media (640px < width < 1000px) {
+    .hero {
+      min-height: min(100svh, 44rem);
+    }
+
+    .prop {
+      top: 5rem;
+      width: clamp(17.5rem, 34vw, 21rem);
+    }
+
+    .copy {
+      padding-top: clamp(12.75rem, 24svh, 14rem);
+    }
+
+    .lede {
+      max-width: 39ch;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .hero {
+      --prop-width: clamp(18rem, 28vw, 25rem);
+      --prop-gap: clamp(1.25rem, 4vw, 3rem);
+      min-height: min(100svh, 45rem);
+    }
+
+    .prop {
+      top: calc(3rem + clamp(6.5rem, 16svh, 10rem));
+      right: max(var(--gutter), calc((100% - var(--page)) / 2));
+      left: auto;
+      width: var(--prop-width);
+      translate: none;
+    }
+
+    .copy {
+      padding-top: clamp(10rem, 21svh, 14rem);
+    }
+
+    h1,
+    .row {
+      max-width: calc(100% - var(--prop-width) - var(--prop-gap));
+    }
+
+    h1 {
+      font-size: clamp(2.75rem, 1.25rem + 3.8vw, 4.8rem);
+    }
+  }
+
+  @media (min-width: 2048px) {
+    .terrain picture {
+      width: min(100%, 128rem);
+      margin-inline: auto;
+      mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    .terrain picture img {
+      object-position: center 54%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      min-height: auto;
+    }
+
+    .landscape {
+      bottom: auto;
+      height: clamp(21rem, 89vw, 26rem);
+    }
+
+    .terrain picture img {
+      object-position: 67% 70%;
+    }
+
+    .prop {
+      top: 5.25rem;
+      width: clamp(13rem, 67vw, 17rem);
+    }
+
+    .terrain::after {
+      background: linear-gradient(
+        to bottom,
+        rgb(17 26 37 / 92%),
+        rgb(17 26 37 / 80%) 4rem,
+        transparent 38%,
+        rgb(21 31 44 / 22%) 49%,
+        var(--surface) 82%
+      );
+    }
+
+    .copy {
+      padding-top: clamp(13.25rem, 56vw, 16.5rem);
+    }
+
+    .tag {
+      color: var(--highlight);
+    }
+
+    h1 {
+      margin-top: 0.9rem;
+    }
+
+    .foot span:not(.scroll) {
+      display: none;
+    }
+
+    .foot {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 375px) {
+    .actions .btn {
+      padding-inline: 0.6rem;
+    }
+  }
+</style>

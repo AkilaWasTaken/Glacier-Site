@@ -1,0 +1,64 @@
+name: GlacierShards
+version: "1.0.0"
+order: 5
+icon: gem
+tagline: "AFK zones and a shard shop"
+summary: "Players stand in a zone and get paid in shards, with a countdown at the top of the screen. They spend them in a shop you lay out yourself, claim a daily reward and climb the leaderboard."
+docsBlurb: "AFK zones, a shard wallet, a menu shop, daily rewards and a leaderboard."
+
+console:
+  title: "survival-01 · console"
+  lines:
+    - log: "[19:58:02 INFO] [GlacierShards] Enabling GlacierShards v1.0.0"
+    - log: "[19:58:02 INFO] [GlacierShards] Storage backend: sqlite."
+    - cmd: "shardzone boost 2 1h"
+    - out: "✦ x2 shard boost for 1h! Every AFK zone pays more."
+    - cmd: "shards give * 100"
+    - out: "✔ Gave 100 Shards to 14 online players."
+    - cmd: "shards balance Alex"
+    - out: "✦ Alex » 1,350 Shards"
+    - cmd: "shards balance Notch"
+    - warn: "✖ No player called Notch has joined this server."
+
+stats:
+  commands: 7
+  apiHooks: 6
+  events: 8
+
+highlights:
+  - "Box zones from a wand, or WorldGuard regions if you have it"
+  - "A bossbar countdown to the next payout, with titles and sounds"
+  - "Rank multipliers, timed server boosts and a daily limit"
+  - "Shop pages you draw in the config, with limits and sell items"
+  - "Shard notes players can trade, and a copy can't be cashed twice"
+  - "A daily reward calendar that grows with each day in a row"
+
+modules:
+  - id: core
+    name: "Core"
+    status: core
+    summary: "Help, module GUI, status and reload. Always on."
+  - id: wallet
+    name: "Wallet"
+    status: new
+    summary: "Balances, the shard menu, payments, notes and staff tools."
+  - id: zones
+    name: "Zones"
+    status: new
+    summary: "AFK zones, payouts, multipliers, boosts and the zone editor."
+  - id: shop
+    name: "Shop"
+    status: new
+    summary: "Menu pages to buy and sell for shards, with limits."
+  - id: leaderboard
+    name: "Leaderboard"
+    status: new
+    summary: "The richest players, in a menu, in chat and in placeholders."
+  - id: history
+    name: "History"
+    status: new
+    summary: "Every change to a player's shards, with lifetime totals."
+  - id: rewards
+    name: "Rewards"
+    status: new
+    summary: "A daily reward calendar with streaks and reminders."

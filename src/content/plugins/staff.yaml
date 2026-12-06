@@ -1,0 +1,132 @@
+name: GlacierStaff
+version: "3.0.0"
+order: 2
+icon: shield
+tagline: "The moderation plugin"
+summary: "Vanish, staff mode, freeze, invsee, native punishments, reports, replays and mining review. The tools a staff team reaches for every day."
+docsBlurb: "Vanish, punishments, reports, replays and staff 2FA."
+
+console:
+  title: "survival-01 · console"
+  lines:
+    - log: "[12:04:52 INFO] [GlacierStaff] Enabling GlacierStaff v3.0.0"
+    - log: "[12:04:52 INFO] [GlacierStaff] Redis connected, namespace glacierstaff"
+    - cmd: "glacierstaff status"
+    - out: "✦ GlacierStaff » 22/24 modules running"
+    - cmd: "freeze Steve 10m Screenshare"
+    - out: "✔ Steve has been frozen."
+    - cmd: "freeze Alex"
+    - warn: "⚠ Player can't be frozen."
+    - cmd: "glacierstaff reload all"
+    - out: "✔ Reloaded settings, language files and 21 modules."
+
+stats:
+  commands: 36
+  apiHooks: 18
+  events: 9
+
+highlights:
+  - "Replays of the 60 seconds before a death, report or freeze"
+  - "Native bans, mutes and warns with approvals and appeals"
+  - "Mining review cases with private X-ray views"
+  - "Staff 2FA through an authenticator or Discord"
+  - "Redis sync for staff chat, vanish and freezes"
+  - "Player workbench that links every tool together"
+
+modules:
+  - id: core
+    name: "Core"
+    status: core
+    summary: "Help, module GUI, status and reload. Always on."
+  - id: vanish
+    name: "Vanish"
+    status: improved
+    summary: "Ten visibility levels, optional packet-level hiding."
+  - id: staffmode
+    name: "Staff Mode"
+    status: improved
+    summary: "Hotbar tools with a crash-safe inventory journal."
+  - id: freeze
+    name: "Freeze"
+    status: improved
+    summary: "Lock a player with a timer, reason and private chat."
+  - id: invsee
+    name: "Invsee"
+    status: improved
+    summary: "Live inventory and ender chest edits with anti-dupe checks."
+  - id: inventory
+    name: "Inventory"
+    status: improved
+    summary: "Snapshots, selective restores and revocable restored items."
+  - id: punish
+    name: "Punishments"
+    status: improved
+    summary: "Native cases with escalation, approvals and appeals."
+  - id: replays
+    name: "Replays"
+    status: new
+    summary: "Up to 60 seconds before a death, report or freeze."
+  - id: mining
+    name: "Mining"
+    status: new
+    summary: "Suspicious ore finds become cases. Private X-ray and Reveal."
+  - id: reports
+    name: "Reports"
+    status: new
+    summary: "Prioritized queue with claim, expiry, history and replay links."
+  - id: staffutils
+    name: "Staff Utilities"
+    status: new
+    summary: "Last seen, offline teleports, waypoints, AFK and the duty HUD."
+  - id: staffauth
+    name: "Staff Auth"
+    status: new
+    summary: "Login 2FA through an authenticator keypad or Discord DM."
+  - id: discord
+    name: "Discord"
+    status: new
+    summary: "Webhooks for reports, freezes, punishments and more."
+  - id: notes
+    name: "Notes"
+    status: new
+    summary: "Private staff notes and a join-alert watchlist."
+  - id: altdetect
+    name: "Alt Detection"
+    status: new
+    summary: "Alerts when a joining player shares an IP."
+  - id: staffactivity
+    name: "Staff Activity"
+    status: new
+    summary: "On-duty time and punishments issued per staff member."
+  - id: socialspy
+    name: "Social Spy"
+    status: new
+    summary: "Opt-in view of GlacierHub private messages."
+  - id: modmail
+    name: "Mod Mail"
+    status: improved
+    summary: "Players write in, staff claim and close from an inbox."
+  - id: staffchat
+    name: "Staff Chat"
+    status: improved
+    summary: "Permission-gated channels, synced over Redis."
+  - id: chatcontrol
+    name: "Chat Control"
+    status: improved
+    summary: "Mute, clear and filter swears, links, spam and ads."
+  - id: cps
+    name: "CPS"
+    status: improved
+    summary: "Clicks per second with alerts and violation levels."
+  - id: logs
+    name: "Logs"
+    status: improved
+    summary: "Every staff action in one searchable log."
+  - id: randomtp
+    name: "Random TP"
+    status: improved
+    summary: "Jump to a random online player for spot checks."
+  - id: staff
+    name: "Staff List"
+    status: improved
+    summary: "Filtered menu of online staff."

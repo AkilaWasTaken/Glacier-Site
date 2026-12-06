@@ -1,0 +1,23 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+const lines = text.split("\n");
+---
+
+{
+  lines.map((line) => (
+    <span class:list={["wl", className]}>
+      {line.split(" ").map((word) => (
+        <>
+          <span class="word">
+            {word.startsWith("_") ? <span class="it">{word.replace(/_/g, "")}</span> : <span>{word}</span>}
+          </span>{" "}
+        </>
+      ))}
+    </span>
+  ))
+}
