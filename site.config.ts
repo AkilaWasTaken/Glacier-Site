@@ -95,6 +95,7 @@ export default defineSiteConfig({
       { value: 3, label: "major releases" },
     ],
     entries: [
+      { date: "Dec 2026", project: "Axion", text: "Axion 1.0.0. Folia or Paper for Minecraft 26.3 with the performance patches on top, and a menu that tells you why the server lags." },
       { date: "Nov 2026", project: "Shards", text: "GlacierShards 1.0.0. AFK zones that pay shards, a shop drawn in the config, daily rewards and a leaderboard." },
       { date: "Nov 2026", project: "Reports", text: "GlacierReports 1.0.0. Rebuilt on the module system, proxy only, with chest menus, Bedrock forms and one queue across proxies." },
       { date: "Nov 2026", project: "Market", text: "GlacierMarket 1.0.0. Scheduled black market auctions with held bids, auto-bid, mystery lots and NPCs." },
@@ -253,6 +254,7 @@ export default defineSiteConfig({
 
   footer: {
     links: [
+      { label: "Axion", href: "/docs/axion/introduction" },
       { label: "GlacierHub", href: "/docs/hub/introduction" },
       { label: "GlacierStaff", href: "/docs/staff/introduction" },
       { label: "GlacierMarket", href: "/docs/market/introduction" },
@@ -285,6 +287,7 @@ export default defineSiteConfig({
       { title: "Switch on what you need", body: "Toggle modules in `modules.yml` or in-game, then reload with `/<plugin> reload all`." },
     ],
     popular: [
+      { label: "Install Axion", href: "/docs/axion/installation" },
       { label: "Install GlacierHub", href: "/docs/hub/installation" },
       { label: "Install GlacierStaff", href: "/docs/staff/installation" },
       { label: "Install GlacierMarket", href: "/docs/market/installation" },
@@ -295,6 +298,7 @@ export default defineSiteConfig({
       { label: "Punishments and appeals", href: "/docs/staff/moderation" },
       { label: "Bidding and payments", href: "/docs/market/bidding" },
       { label: "AFK zones and payouts", href: "/docs/shards/zones" },
+      { label: "The /axion menu", href: "/docs/axion/menu" },
       { label: "Storage backends", href: "/docs/network/storage" },
     ],
   },

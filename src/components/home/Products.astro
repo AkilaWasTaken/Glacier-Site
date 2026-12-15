@@ -36,14 +36,20 @@ const docsFor = (id: string): string => {
               ))}
             </ul>
             <dl class="stats">
-              {[
-                ["Modules", plugin.modules.length],
-                ["Commands", plugin.stats.commands],
-                ["API hooks", plugin.stats.apiHooks],
-                ["Events", plugin.stats.events],
-              ].map(([label, value]) => (
+              {(
+                plugin.figures ?? [
+                  { value: plugin.modules.length, prefix: "", suffix: "", label: "Modules" },
+                  { value: plugin.stats.commands, prefix: "", suffix: "", label: "Commands" },
+                  { value: plugin.stats.apiHooks, prefix: "", suffix: "", label: "API hooks" },
+                  { value: plugin.stats.events, prefix: "", suffix: "", label: "Events" },
+                ]
+              ).map(({ value, prefix, suffix, label }) => (
                 <div>
-                  <dd data-count={value}>{value}</dd>
+                  <dd data-count={value} data-prefix={prefix || undefined} data-suffix={suffix || undefined}>
+                    {prefix}
+                    {value}
+                    {suffix}
+                  </dd>
                   <dt>{label}</dt>
                 </div>
               ))}

@@ -4,7 +4,7 @@ import { fill, getPlugins, getTotals } from "../../lib/catalog";
 
 const plugins = await getPlugins();
 const totals = await getTotals();
-const rows = plugins.map((plugin, i) => ({
+const rows = plugins.filter((plugin) => plugin.data.modules.length > 0).map((plugin, i) => ({
   items: plugin.data.modules.map((m) => m.name),
   reverse: i % 2 === 1,
   label: `${plugin.data.name} modules`,

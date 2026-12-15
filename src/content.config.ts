@@ -14,17 +14,30 @@ const plugins = defineCollection({
   loader: glob({ base: "./src/content/plugins", pattern: "*.{yaml,yml}" }),
   schema: z.object({
     name: z.string(),
+    kind: z.enum(["plugin", "server"]).default("plugin"),
     version: z.string(),
     order: z.number().int(),
     icon: z.enum(iconNames),
     tagline: z.string(),
     summary: z.string(),
     docsBlurb: z.string(),
-    stats: z.object({
-      commands: z.number().int().nonnegative(),
-      apiHooks: z.number().int().nonnegative(),
-      events: z.number().int().nonnegative(),
-    }),
+    stats: z
+      .object({
+        commands: z.number().int().nonnegative(),
+        apiHooks: z.number().int().nonnegative(),
+        events: z.number().int().nonnegative(),
+      })
+      .default({ commands: 0, apiHooks: 0, events: 0 }),
+    figures: z
+      .array(
+        z.object({
+          value: z.number().nonnegative(),
+          prefix: z.string().default(""),
+          suffix: z.string().default(""),
+          label: z.string(),
+        }),
+      )
+      .optional(),
     highlights: z.array(z.string()).min(1),
     modules: z
       .array(
@@ -35,7 +48,7 @@ const plugins = defineCollection({
           summary: z.string(),
         }),
       )
-      .min(1),
+      .default([]),
     console: z.object({
       title: z.string(),
       lines: z.array(consoleLine).min(1),

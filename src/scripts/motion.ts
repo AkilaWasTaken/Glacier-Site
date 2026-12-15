@@ -101,15 +101,17 @@ function showcase(): void {
 function counters(): void {
   document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
     const target = Number(el.dataset.count ?? "0");
+    const prefix = el.dataset.prefix ?? "";
+    const suffix = el.dataset.suffix ?? "";
     const state = { value: 0 };
-    el.textContent = "0";
+    el.textContent = `${prefix}0${suffix}`;
     gsap.to(state, {
       value: target,
       duration: 1.6,
       ease: "power3.out",
       scrollTrigger: { trigger: el, start: "top bottom", once: true },
       onUpdate: () => {
-        el.textContent = Math.round(state.value).toString();
+        el.textContent = `${prefix}${Math.round(state.value)}${suffix}`;
       },
     });
   });

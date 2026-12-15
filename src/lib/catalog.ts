@@ -41,7 +41,7 @@ export async function getBooks(): Promise<Book[]> {
 const listFormat = new Intl.ListFormat("en", { style: "long", type: "conjunction" });
 
 export async function getTotals(): Promise<Totals> {
-  const plugins = await getPlugins();
+  const plugins = (await getPlugins()).filter((plugin) => plugin.data.kind === "plugin");
   const sum = (pick: (plugin: Plugin) => number): number => plugins.reduce((total, plugin) => total + pick(plugin), 0);
   return {
     plugins: plugins.length,

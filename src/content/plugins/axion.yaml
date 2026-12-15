@@ -1,0 +1,46 @@
+name: Axion
+kind: server
+version: "1.0.0"
+order: 0
+icon: server
+tagline: "A faster server for Minecraft 26.3"
+summary: "Axion is Folia or Paper with more than a hundred performance patches on top. It puts spare CPU cores to work where players crowd together, skips work nobody needs, and tells you in plain words why the server lags. Gameplay stays vanilla, and every optimisation has an off switch."
+docsBlurb: "Both editions, the loader, the /axion menu, every setting and running Paper plugins on Folia."
+
+console:
+  title: "survival-01 · console"
+  lines:
+    - log: "[20:14:02 INFO]: [bootstrap] Loading Axion 26.3-8 for Minecraft 26.3"
+    - log: "[20:14:11 INFO]: [Axion] Using 4 entity tracker helper threads"
+    - log: "[20:14:12 INFO]: Done (10.024s)! For help, type \"help\""
+    - cmd: "version"
+    - out: "Axion 1.0.0 (Folia edition) for Minecraft 26.3. Update checks are off."
+    - cmd: "tps"
+    - out: " - Lowest Region TPS: 20.00"
+    - out: " - Median Region TPS: 20.00"
+    - cmd: "axion spikes"
+    - out: "✔ No lag spikes so far. Every tick has finished in under 100 ms."
+    - cmd: "axion overlay"
+    - warn: "✖ Only players can run this command."
+
+figures:
+  - value: 36
+    prefix: "−"
+    suffix: "%"
+    label: "Tick time"
+  - value: 20
+    prefix: "−"
+    suffix: "%"
+    label: "CPU use"
+  - value: 200
+    label: "Players, one spot"
+  - value: 2
+    label: "Editions"
+
+highlights:
+  - "36% less time per tick than Folia on the same farm world"
+  - "Spare cores build tracker and chunk packets while the tick runs"
+  - "Events nobody listens to are never built"
+  - "/axion shows the busiest regions, lag spikes and crowded chunks"
+  - "A Folia edition and a Paper edition, in one jar if you like"
+  - "Paper plugins on Folia through an optional bridge"
