@@ -63,8 +63,9 @@ For MongoDB, a full `connection-uri` (`mongodb://` or `mongodb+srv://`) replaces
 | GlacierStaff | Punishment cases, reports and Helpop requests, inventory restore records, notes and the watchlist, and the other modules' saved data |
 | GlacierMarket | Held bids and entry fees, payouts and items waiting for offline players, claim boxes, sale history, lot cooldowns and schedule runs |
 | GlacierShards | Balances, history and lifetime totals, shop purchase limits, daily zone earnings, reward streaks, unredeemed shard notes and the running boost |
+| GlacierTabletop | Records and ratings, stakes held by running matches and tables placed in the world |
 
-Each plugin keeps everything in one table, `glacierhub_storage`, `glacierstaff_storage`, `glaciermarket_storage` or `glaciershards_storage`, or the matching MongoDB database.
+Each plugin keeps everything in one table, `glacierhub_storage`, `glacierstaff_storage`, `glaciermarket_storage`, `glaciershards_storage` or `glaciertabletop_storage`, or the matching MongoDB database.
 
 ## How writes work
 
@@ -75,7 +76,7 @@ Each plugin keeps everything in one table, `glacierhub_storage`, `glacierstaff_s
 
 ## When the database is down
 
-If the backend can't be reached at startup, the modules that need storage fail to enable with a short console warning. Everything else keeps running. Fix the connection and run `/glacierhub reload all`, `/glacierstaff reload all`, `/glaciermarket reload all` or `/glaciershards reload all`.
+If the backend can't be reached at startup, the modules that need storage fail to enable with a short console warning. Everything else keeps running. Fix the connection and run `/glacierhub reload all`, `/glacierstaff reload all`, `/glaciermarket reload all`, `/glaciershards reload all` or `/glaciertabletop reload all`.
 
 ## Sharing across servers
 

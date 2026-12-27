@@ -1,0 +1,97 @@
+name: GlacierTabletop
+version: "1.0.0"
+order: 6
+icon: board
+tagline: "Chess, poker and ten more games"
+summary: "Players sit down anywhere and play board, card and dice games against each other. The board opens on a big screen in front of them, with no resource pack. Matches are free, or played for a stake the plugin holds until somebody wins."
+docsBlurb: "Twelve games, stakes, tables in the world, ratings, placeholders and the API."
+
+console:
+  title: "survival-01 · console"
+  lines:
+    - log: "[17:07:50 INFO] [GlacierTabletop] Enabling GlacierTabletop v1.0.0"
+    - log: "[17:07:50 INFO] [GlacierTabletop] Storage backend: SQLITE."
+    - log: "[17:07:50 INFO] [GlacierTabletop] Stakes are paid with glaciershards."
+    - cmd: "glaciertabletop status"
+    - out: "✦ GlacierTabletop » 16/16 modules running"
+    - cmd: "tabletop"
+    - warn: "✖ Only players can do that."
+
+stats:
+  commands: 15
+  apiHooks: 1
+  events: 4
+
+highlights:
+  - "Twelve games with full rules, from chess to Texas Hold'em"
+  - "Look at a piece, click it, and it slides over"
+  - "Stakes in shards, Vault money or points, returned after a crash"
+  - "Cards and ships stay hidden, even from people watching"
+  - "Turn any block in your spawn into a table"
+  - "A rating, streaks and a top list for every game"
+
+modules:
+  - id: core
+    name: "Core"
+    status: core
+    summary: "Help, module GUI, status and reload. Always on."
+  - id: tables
+    name: "Tables"
+    status: new
+    summary: "The games screen, open tables, invites and tables in the world."
+  - id: economy
+    name: "Economy"
+    status: new
+    summary: "Stakes, the pot and the server fee."
+  - id: stats
+    name: "Stats"
+    status: new
+    summary: "Records, ratings and the best players."
+  - id: chess
+    name: "Chess"
+    status: new
+    summary: "The classic, with every draw rule."
+  - id: checkers
+    name: "Checkers"
+    status: new
+    summary: "Forced jumps and kings."
+  - id: fourinarow
+    name: "Four in a Row"
+    status: new
+    summary: "Drop four in a line."
+  - id: tictactoe
+    name: "Tic-Tac-Toe"
+    status: new
+    summary: "Three in a line."
+  - id: reversi
+    name: "Reversi"
+    status: new
+    summary: "Flip discs and hold the board."
+  - id: battleship
+    name: "Battleship"
+    status: new
+    summary: "Hide a fleet and sink the other one."
+  - id: poker
+    name: "Poker"
+    status: new
+    summary: "Texas Hold'em for up to six."
+  - id: rps
+    name: "Rock Paper Scissors"
+    status: new
+    summary: "Best of three, or more."
+  - id: pig
+    name: "Pig Dice"
+    status: new
+    summary: "Push your luck with up to six players."
+  - id: memory
+    name: "Memory"
+    status: new
+    summary: "Find the most pairs."
+  - id: dotsandboxes
+    name: "Dots and Boxes"
+    status: new
+    summary: "Draw lines and close boxes."
+  - id: mancala
+    name: "Mancala"
+    status: new
+    summary: "Sow seeds and fill your store."
