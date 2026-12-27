@@ -1,0 +1,42 @@
+name: Interlude
+version: "1.0.0"
+order: 7
+icon: pause
+tagline: "Your own menus on the pause screen"
+summary: "Players press Esc and find your button there. It opens your rules, your links, a form that reaches staff, or any menu you write. They're the game's own dialogs, so there's no mod and no resource pack."
+docsBlurb: "Menus, buttons and actions, forms, the pause screen, settings and the API."
+
+console:
+  title: "survival-01 · console"
+  lines:
+    - log: "[22:38:41 INFO]: [Interlude] Enabling Interlude v1.0.0"
+    - cmd: "interlude reload"
+    - out: "✔ Reloaded 7 menus."
+    - out: "▪ The pause button and the quick key update after a restart."
+    - cmd: "interlude open rules Alex"
+    - out: "✔ Opened rules for Alex."
+    - cmd: "interlude open shop Alex"
+    - warn: "✖ No menu is called shop."
+
+stats:
+  commands: 2
+  apiHooks: 1
+  events: 2
+
+figures:
+  - value: 7
+    label: "Ready menus"
+  - value: 9
+    label: "Button actions"
+  - value: 4
+    label: "Field types"
+  - value: 2
+    label: "Events"
+
+highlights:
+  - "On the pause screen, on the Quick Actions key and in /menu"
+  - "One text file per menu, reloaded while the server runs"
+  - "Forms that go to staff chat, Discord or a command"
+  - "A welcome menu on a player's first visit"
+  - "Buttons with permissions, cooldowns and a question first"
+  - "Mistakes are named on reload, and the last good menu stays"

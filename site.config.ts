@@ -96,6 +96,7 @@ export default defineSiteConfig({
     ],
     entries: [
       { date: "Dec 2026", project: "Axion", text: "Axion 1.0.0. Folia or Paper for Minecraft 26.3 with the performance patches on top, and a menu that tells you why the server lags." },
+      { date: "Dec 2026", project: "Interlude", text: "Interlude 1.0.0. Your own menus on Minecraft's pause screen, with forms, links and a welcome menu for new players." },
       { date: "Nov 2026", project: "Shards", text: "GlacierShards 1.0.0. AFK zones that pay shards, a shop drawn in the config, daily rewards and a leaderboard." },
       { date: "Nov 2026", project: "Reports", text: "GlacierReports 1.0.0. Rebuilt on the module system, proxy only, with chest menus, Bedrock forms and one queue across proxies." },
       { date: "Nov 2026", project: "Market", text: "GlacierMarket 1.0.0. Scheduled black market auctions with held bids, auto-bid, mystery lots and NPCs." },
@@ -125,6 +126,7 @@ export default defineSiteConfig({
       { label: "GlacierMarket API", href: "/docs/market/api" },
       { label: "GlacierReports API", href: "/docs/reports/api" },
       { label: "GlacierShards API", href: "/docs/shards/api" },
+      { label: "Interlude API", href: "/docs/interlude/api" },
     ],
     samples: [
       {
@@ -244,9 +246,9 @@ export default defineSiteConfig({
   },
 
   compatibility: [
-    { label: "Paper", value: "1.13.2 to 26.x" },
+    { label: "Paper", value: "1.13.2 to 26.x (Interlude from 1.21.11)" },
     { label: "Folia", value: "Detected on startup" },
-    { label: "Java", value: "8+ (17+ on Folia, 21 for GlacierReports)" },
+    { label: "Java", value: "8+ (17+ on Folia, 21 for GlacierReports and Interlude)" },
     { label: "Proxy", value: "Velocity, BungeeCord or WaterdogPE" },
     { label: "Storage", value: "SQLite, MySQL, MongoDB" },
     { label: "Optional", value: "PlaceholderAPI, ProtocolLib, Vault, PlayerPoints, WorldGuard, ajQueue, Votifier, Redis, PacketEvents" },
@@ -260,6 +262,7 @@ export default defineSiteConfig({
       { label: "GlacierMarket", href: "/docs/market/introduction" },
       { label: "GlacierReports", href: "/docs/reports/introduction" },
       { label: "GlacierShards", href: "/docs/shards/introduction" },
+      { label: "Interlude", href: "/docs/interlude/introduction" },
       { label: "Network", href: "/docs/network/together" },
       { label: "Discord", href: discord },
     ],
@@ -293,6 +296,7 @@ export default defineSiteConfig({
       { label: "Install GlacierMarket", href: "/docs/market/installation" },
       { label: "Install GlacierReports", href: "/docs/reports/installation" },
       { label: "Install GlacierShards", href: "/docs/shards/installation" },
+      { label: "Install Interlude", href: "/docs/interlude/installation" },
       { label: "Hub commands", href: "/docs/hub/commands" },
       { label: "Staff commands", href: "/docs/staff/commands" },
       { label: "Punishments and appeals", href: "/docs/staff/moderation" },

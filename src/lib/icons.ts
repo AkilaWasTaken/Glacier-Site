@@ -14,6 +14,7 @@ export const paths = {
   network: "M6 6h.01M18 6h.01M12 18h.01M6 6l6 12 6-12M6 6h12",
   flag: "M5 21V4M5 4h11l-2.5 4.5L16 13H5",
   gem: "M7 4h10l4 5-9 11L3 9zM3 9h18M12 20L8.5 9 10 4M12 20l3.5-11L14 4",
+  pause: "M4 4h16v16H4zM10 8.5v7M14 8.5v7",
   home: "M4 11l8-7 8 7M6 9.5V20h12V9.5",
   server: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01M12 7h4M12 17h4",
   book: "M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM5 16a4 4 0 0 1 4-4h10",
