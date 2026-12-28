@@ -1,0 +1,183 @@
+---
+import config from "../../../site.config";
+import { getPlugins } from "../../lib/catalog";
+import { hueFor } from "../../lib/hues";
+import Words from "../ui/Words.astro";
+
+const { title, lede } = config.consoles;
+const plugins = await getPlugins();
+---
+
+<section class="consoles wrap" id="consoles" data-consoles>
+  <h2 class="display" data-lines aria-label={title}><Words text={title} /></h2>
+  <p class="lede" data-reveal>{lede}</p>
+
+  <div class="frame" data-reveal>
+    <div class="tabs" role="tablist" aria-label="Plugins" aria-orientation="vertical">
+      {
+        plugins.map((plugin, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`console-tab-${plugin.id}`}
+            aria-controls={`console-${plugin.id}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+            style={`--h:${hueFor(plugin.id)}`}
+          >
+            {plugin.data.name}
+          </button>
+        ))
+      }
+    </div>
+    <div class="screen">
+      {
+        plugins.map((plugin, i) => (
+          <div role="tabpanel" id={`console-${plugin.id}`} aria-labelledby={`console-tab-${plugin.id}`} tabindex="0" hidden={i !== 0}>
+            {plugin.data.console.lines.map((line) => (
+              <p class={line.kind}>{line.kind === "cmd" ? `> ${line.text}` : line.text}</p>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import { tabs } from "../../scripts/home/tabs";
+
+  const root = document.querySelector<HTMLElement>("[data-consoles]")!;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let running: Animation[] = [];
+
+  const start = (panel: HTMLElement): void => {
+    if (still) return;
+    running.forEach((animation) => animation.cancel());
+    let at = 120;
+    running = [...panel.children].map((line) => {
+      const typed = line.classList.contains("cmd");
+      at += typed ? 420 : 90;
+      const animation = typed
+        ? line.animate({ clipPath: ["inset(0 100% 0 0)", "inset(0 0 0 0)"] }, { duration: 420, delay: at, easing: `steps(${line.textContent!.length})`, fill: "backwards" })
+        : line.animate({ opacity: [0, 1] }, { duration: 60, delay: at, fill: "backwards" });
+      if (typed) at += 560;
+      return animation;
+    });
+  };
+
+  tabs(root, start);
+  new IntersectionObserver(([entry], watcher) => {
+    if (!entry?.isIntersecting) return;
+    watcher.disconnect();
+    start(root.querySelector<HTMLElement>('[role="tabpanel"]:not([hidden])')!);
+  }, { threshold: 0.35 }).observe(root.querySelector(".screen")!);
+</script>
+
+<style>
+  .consoles {
+    padding-block: clamp(5rem, 14vh, 9rem);
+  }
+
+  h2 {
+    max-width: 16ch;
+  }
+
+  .lede {
+    margin-top: 1.3rem;
+  }
+
+  .frame {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-top: clamp(2rem, 6vh, 3.5rem);
+  }
+
+  .tabs {
+    display: grid;
+    align-content: start;
+  }
+
+  [role="tab"] {
+    --tone: oklch(0.83 0.085 var(--h));
+    padding: 0.55rem 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--faint);
+    transition: color 180ms ease, translate 280ms var(--ease-out);
+  }
+
+  [role="tab"]:hover {
+    color: var(--highlight);
+  }
+
+  [role="tab"][aria-selected="true"] {
+    translate: 0.6rem 0;
+    color: var(--tone);
+  }
+
+  .screen {
+    min-height: 26rem;
+    padding: 1.6rem 1.8rem;
+    background: #05080c;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    line-height: 1.85;
+    overflow-x: auto;
+  }
+
+  .screen p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .log {
+    color: #8b99a8;
+  }
+
+  .cmd {
+    margin-top: 0.7rem;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .out {
+    color: #a9d8c4;
+  }
+
+  .warn {
+    color: #f0a59a;
+  }
+
+  @media (max-width: 820px) {
+    .frame {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 1.3rem;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    [role="tab"] {
+      white-space: nowrap;
+    }
+
+    [role="tab"][aria-selected="true"] {
+      translate: none;
+    }
+
+    .screen {
+      min-height: 30rem;
+      padding: 1.1rem;
+      font-size: 0.78rem;
+    }
+  }
+</style>
