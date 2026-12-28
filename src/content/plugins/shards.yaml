@@ -5,6 +5,7 @@ icon: gem
 tagline: "AFK zones and a shard shop"
 summary: "Players stand in a zone and get paid in shards, with a countdown at the top of the screen. They spend them in a shop you lay out yourself, claim a daily reward and climb the leaderboard."
 docsBlurb: "AFK zones, a shard wallet, a menu shop, daily rewards and a leaderboard."
+store: "https://builtbybit.com/resources/glaciershards-custom-currency-system.143518/"
 
 console:
   title: "survival-01 · console"

@@ -78,6 +78,9 @@ export default defineSiteConfig({
     label: "Projects",
     title: "What we've\n_shipped _so _far.",
     docsLinkLabel: "Read the docs",
+    storeLabel: "Get it on BuiltByBit",
+    freeLabel: "Download free on BuiltByBit",
+    sourceLabel: "GitHub",
   },
 
   modules: {

@@ -9,7 +9,7 @@ order: 2
 ## Install
 
 1. Stop the server.
-2. Put `GlacierMarket-1.0.0.jar` in `plugins/`. Install Vault and an economy plugin too, unless you'll pay with PlayerPoints, GlacierHub points, levels or items.
+2. Download `GlacierMarket-1.0.0.jar` from [BuiltByBit](https://builtbybit.com/resources/glaciermarket-dark-market.142226/) and put it in `plugins/`. Install Vault and an economy plugin too, unless you'll pay with PlayerPoints, GlacierHub points, levels or items.
 3. Start the server once to generate the configs.
 4. Edit the files in `plugins/GlacierMarket/`.
 5. Run `/glaciermarket reload all`.

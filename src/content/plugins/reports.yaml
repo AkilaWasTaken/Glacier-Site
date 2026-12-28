@@ -5,6 +5,7 @@ icon: flag
 tagline: "Network-wide player reports"
 summary: "Players report from a menu of everyone online. Staff on any server get the alert, claim the case and close it with a reason the reporter can read. Runs on the proxy only."
 docsBlurb: "Report menus, a staff case queue, escalation and chat evidence, from the proxy."
+store: "https://builtbybit.com/resources/glacierreports-moderation-reports.142475/"
 
 console:
   title: "proxy-eu-1 · console"

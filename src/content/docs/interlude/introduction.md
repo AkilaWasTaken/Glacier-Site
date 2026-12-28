@@ -10,6 +10,8 @@ Interlude puts your own menus on Minecraft's pause screen. Players press Esc, cl
 
 It's a single JAR for Paper and Folia, with no database. Every menu is one text file.
 
+Interlude is free and open source. Download it on [BuiltByBit](https://builtbybit.com/resources/interlude-custom-own-screen.149757/) or read the code on [GitHub](https://github.com/AkilaWasTaken/Interlude).
+
 ## How players open it
 
 | Way | What happens |

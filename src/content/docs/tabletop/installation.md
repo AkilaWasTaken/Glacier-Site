@@ -9,7 +9,7 @@ order: 2
 ## Install
 
 1. Stop the server.
-2. Put `GlacierTabletop-1.0.0.jar` in `plugins/`.
+2. Download `GlacierTabletop-1.0.0.jar` from [BuiltByBit](https://builtbybit.com/resources/glaciertabletop-games-in-minecraft.149833/) and put it in `plugins/`.
 3. Start the server. The configs are created in `plugins/GlacierTabletop/`.
 
 The console says which currency stakes use:

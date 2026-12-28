@@ -10,7 +10,7 @@ order: 2
 
 1. Stop the server and make a backup of the world.
 2. Install Java 25 if you don't have it yet. `java -version` should print 25.
-3. Put `Axion-26.3.jar` in the server folder, next to your old server jar.
+3. Download `Axion-26.3.jar` from [BuiltByBit](https://builtbybit.com/resources/axion-folia-paper-fork-optimized.145927/) and put it in the server folder, next to your old server jar.
 4. Start it the way you started Folia or Paper, with the new jar name:
 
 ```bash

@@ -50,6 +50,9 @@ export interface SiteConfig {
     label: string;
     title: string;
     docsLinkLabel: string;
+    storeLabel: string;
+    freeLabel: string;
+    sourceLabel: string;
   };
   modules: {
     label: string;

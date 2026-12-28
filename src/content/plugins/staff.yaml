@@ -5,6 +5,7 @@ icon: shield
 tagline: "The moderation plugin"
 summary: "Vanish, staff mode, freeze, invsee, native punishments, reports, replays and mining review. The tools a staff team reaches for every day."
 docsBlurb: "Vanish, punishments, reports, replays and staff 2FA."
+store: "https://builtbybit.com/resources/glacierstaff-staff-management.49015/"
 
 console:
   title: "survival-01 · console"

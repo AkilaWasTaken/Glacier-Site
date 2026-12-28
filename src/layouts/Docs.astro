@@ -27,6 +27,9 @@ const book = await bookFor(product);
           <p class="crumbs">{book.label} <span>/</span> {section}</p>
           <div class="tools">
             <span class="mono read">{minutes} min read</span>
+            {book.store && (
+              <a class="tool store" href={book.store} target="_blank" rel="noopener">BuiltByBit</a>
+            )}
             <button type="button" class="tool" data-copy-page={`/docs/${doc.id}.md`}>Copy page</button>
             <a class="tool" href={`/docs/${doc.id}.md`} target="_blank" rel="noopener">Markdown</a>
           </div>
@@ -122,6 +125,8 @@ const book = await bookFor(product);
 
   .tools {
     display: flex;
+    flex-wrap: wrap;
+    white-space: nowrap;
     align-items: center;
     gap: 0.4rem;
   }
@@ -144,6 +149,10 @@ const book = await bookFor(product);
   .tool:hover {
     color: var(--highlight);
     border-color: var(--secondary);
+  }
+
+  .store {
+    color: var(--primary);
   }
 
   .crumbs span {

@@ -10,6 +10,8 @@ GlacierTabletop adds twelve board, card and dice games to Paper and Folia, playe
 
 It ships as a single JAR with 16 modules: one per game, plus tables, economy, stats and core. Every module except Core can be turned on or off while the server runs.
 
+GlacierTabletop is free and open source. Download it on [BuiltByBit](https://builtbybit.com/resources/glaciertabletop-games-in-minecraft.149833/) or read the code on [GitHub](https://github.com/AkilaWasTaken/GlacierTabletop).
+
 ## Where players start
 
 Players only need `/games`. The screen has three pages:

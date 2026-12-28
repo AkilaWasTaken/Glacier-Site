@@ -9,7 +9,7 @@ order: 2
 ## Install
 
 1. Stop the server.
-2. Put `GlacierStaff-3.0.0.jar` in `plugins/`.
+2. Download `GlacierStaff-3.0.0.jar` from [BuiltByBit](https://builtbybit.com/resources/glacierstaff-staff-management.49015/) and put it in `plugins/`.
 3. Start the server once to generate the configs.
 4. Edit the files in `plugins/GlacierStaff/`.
 5. Run `/glacierstaff reload all`.

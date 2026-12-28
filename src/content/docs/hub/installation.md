@@ -9,7 +9,7 @@ order: 2
 ## Fresh install
 
 1. Stop the server.
-2. Put `GlacierHub-2.0.1.jar` in `plugins/`. Remove any older GlacierHub JAR.
+2. Download `GlacierHub-2.0.1.jar` from [BuiltByBit](https://builtbybit.com/resources/glacierhub-beautify-your-hub.45541/) and put it in `plugins/`. Remove any older GlacierHub JAR.
 3. Start the server once so the config files are generated.
 4. Check the console for configuration warnings.
 5. Choose a storage backend in `plugins/GlacierHub/storage.yml`. SQLite is the default and needs no setup.

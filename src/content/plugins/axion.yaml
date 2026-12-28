@@ -6,6 +6,7 @@ icon: server
 tagline: "A faster server for Minecraft 26.3"
 summary: "Axion is Folia or Paper with more than a hundred performance patches on top. It puts spare CPU cores to work where players crowd together, skips work nobody needs, and tells you in plain words why the server lags. Gameplay stays vanilla, and every optimisation has an off switch."
 docsBlurb: "Both editions, the loader, the /axion menu, every setting and running Paper plugins on Folia."
+store: "https://builtbybit.com/resources/axion-folia-paper-fork-optimized.145927/"
 
 console:
   title: "survival-01 · console"

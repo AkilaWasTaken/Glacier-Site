@@ -9,7 +9,7 @@ order: 2
 ## Install
 
 1. Stop the server.
-2. Put `GlacierShards-1.0.0.jar` in `plugins/`. Install WorldGuard too if you want zones to follow regions you already have, and DecentHolograms for leaderboard, boost and zone holograms.
+2. Download `GlacierShards-1.0.0.jar` from [BuiltByBit](https://builtbybit.com/resources/glaciershards-custom-currency-system.143518/) and put it in `plugins/`. Install WorldGuard too if you want zones to follow regions you already have, and DecentHolograms for leaderboard, boost and zone holograms.
 3. Start the server once to generate the configs.
 4. Edit the files in `plugins/GlacierShards/`.
 5. Run `/glaciershards reload all`.

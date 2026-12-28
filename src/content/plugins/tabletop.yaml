@@ -5,6 +5,8 @@ icon: board
 tagline: "Chess, poker and ten more games"
 summary: "Players sit down anywhere and play board, card and dice games against each other. The board opens on a big screen in front of them, with no resource pack. Matches are free, or played for a stake the plugin holds until somebody wins."
 docsBlurb: "Twelve games, stakes, tables in the world, ratings, placeholders and the API."
+store: "https://builtbybit.com/resources/glaciertabletop-games-in-minecraft.149833/"
+source: "https://github.com/AkilaWasTaken/GlacierTabletop"
 
 console:
   title: "survival-01 · console"

@@ -5,6 +5,8 @@ icon: pause
 tagline: "Your own menus on the pause screen"
 summary: "Players press Esc and find your button there. It opens your rules, your links, a form that reaches staff, or any menu you write. They're the game's own dialogs, so there's no mod and no resource pack."
 docsBlurb: "Menus, buttons and actions, forms, the pause screen, settings and the API."
+store: "https://builtbybit.com/resources/interlude-custom-own-screen.149757/"
+source: "https://github.com/AkilaWasTaken/Interlude"
 
 console:
   title: "survival-01 · console"

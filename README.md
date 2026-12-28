@@ -110,6 +110,8 @@ The plugin then shows up in the projects section, the module marquee, every tota
 | `order` | Sort position, lowest first |
 | `icon` | Any icon name from `src/lib/icons.ts` |
 | `docsBlurb` | One line on the docs landing card |
+| `store` | The BuiltByBit page, linked on the home page and in the docs |
+| `source` | GitHub link, only for free and open source plugins. The store button then says it's free |
 | `console` | `title` for the window bar, then `lines`. Each line is `log:`, `cmd:`, `out:` or `warn:` |
 | `stats` | `commands`, `apiHooks`, `events`. The module count comes from `modules` |
 | `highlights` | Bullet points on the project card |

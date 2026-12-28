@@ -54,9 +54,19 @@ const docsFor = (id: string): string => {
                 </div>
               ))}
             </dl>
-            <a class="link" href={docsFor(id)}>
-              {config.projects.docsLinkLabel} <Icon name="arrow" />
-            </a>
+            <div class="actions">
+              <a class="btn btn-solid" href={plugin.store} target="_blank" rel="noopener">
+                {plugin.source ? config.projects.freeLabel : config.projects.storeLabel} <Icon name="external" />
+              </a>
+              <a class="link" href={docsFor(id)}>
+                {config.projects.docsLinkLabel} <Icon name="arrow" />
+              </a>
+              {plugin.source && (
+                <a class="link" href={plugin.source} target="_blank" rel="noopener">
+                  {config.projects.sourceLabel} <Icon name="external" />
+                </a>
+              )}
+            </div>
           </div>
 
           <figure class="console" aria-label={`Example ${plugin.name} console session`}>
@@ -189,11 +199,18 @@ const docsFor = (id: string): string => {
     color: var(--faint);
   }
 
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 2rem;
+  }
+
   .link {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    margin-top: 2rem;
     font-weight: 600;
     color: var(--primary);
     transition: gap 0.3s var(--ease-out);

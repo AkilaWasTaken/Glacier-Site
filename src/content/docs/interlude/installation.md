@@ -9,7 +9,7 @@ order: 2
 ## Install
 
 1. Stop the server.
-2. Put `Interlude-1.0.0.jar` in `plugins/`.
+2. Download `Interlude-1.0.0.jar` from [BuiltByBit](https://builtbybit.com/resources/interlude-custom-own-screen.149757/) and put it in `plugins/`.
 3. Start the server. The files are created in `plugins/Interlude/`.
 4. Join and press Esc. The button is there. G and `/menu` open the same menu.
 

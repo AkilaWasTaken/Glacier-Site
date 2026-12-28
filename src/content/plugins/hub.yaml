@@ -5,6 +5,7 @@ icon: hub
 tagline: "The lobby plugin"
 summary: "Server selector, queue, cosmetics, parkour, a points shop, friends and vote parties. Everything a hub server runs, in one JAR."
 docsBlurb: "Navigator, queue, cosmetics, parkour, Points and more."
+store: "https://builtbybit.com/resources/glacierhub-beautify-your-hub.45541/"
 
 console:
   title: "lobby-01 · console"

@@ -10,6 +10,7 @@ export interface Book {
   icon: IconName;
   note: string;
   blurb: string;
+  store?: string;
 }
 
 export interface Totals {
@@ -34,6 +35,7 @@ export async function getBooks(): Promise<Book[]> {
     icon: plugin.data.icon,
     note: `v${plugin.data.version}`,
     blurb: `${plugin.data.tagline}, v${plugin.data.version}. ${plugin.data.docsBlurb}`,
+    store: plugin.data.store,
   }));
   return [...fromPlugins, ...config.docs.books];
 }

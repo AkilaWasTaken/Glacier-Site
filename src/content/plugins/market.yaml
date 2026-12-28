@@ -5,6 +5,7 @@ icon: gavel
 tagline: "The black market plugin"
 summary: "Scheduled auctions with random lots, held bids, auto-bidding and NPCs. Players bid in a live menu and nobody can bid money they don't have."
 docsBlurb: "Scheduled auctions, held bids, NPCs and an in-game editor."
+store: "https://builtbybit.com/resources/glaciermarket-dark-market.142226/"
 
 console:
   title: "survival-01 · console"

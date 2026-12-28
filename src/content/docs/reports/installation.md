@@ -18,7 +18,7 @@ order: 2
 ## Install
 
 1. Stop the proxy.
-2. Put `GlacierReports-1.0.0.jar` in the proxy's `plugins/` folder.
+2. Download `GlacierReports-1.0.0.jar` from [BuiltByBit](https://builtbybit.com/resources/glacierreports-moderation-reports.142475/) and put it in the proxy's `plugins/` folder.
 3. For chest menus, put the PacketEvents build for the same proxy in `plugins/` too. Without it, menus show as clickable chat and everything still works.
 4. Start the proxy. The files are written to `plugins/GlacierReports/`, or `plugins/glacierreports/` on Velocity.
 5. Give your staff group `glacierreports.staff.manage`, and leads `glacierreports.staff.supervise`.
