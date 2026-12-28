@@ -1,27 +1,29 @@
 @import "@fontsource-variable/schibsted-grotesk";
 @import "@fontsource-variable/jetbrains-mono";
-@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "@fontsource-variable/archivo/wdth.css";
 
 :root {
   color-scheme: dark;
 
-  --surface: #151f2c;
-  --surface-sunk: #111a25;
-  --surface-raised: color-mix(in oklab, #25374d 32%, #151f2c);
-  --accent-dark: #25374d;
-  --secondary: #647f9c;
-  --primary: #a0b4c8;
-  --highlight: #e2e8f0;
-  --muted: #94a3b8;
-  --faint: #8090a6;
+  --surface: #0a0e14;
+  --surface-sunk: #0e131b;
+  --surface-raised: #131a24;
+  --accent-dark: #1d2836;
+  --secondary: #6f8aa6;
+  --primary: #a9cbea;
+  --highlight: #eef4fa;
+  --muted: #a3b1c1;
+  --faint: #8291a2;
 
-  --line: color-mix(in oklab, #25374d 85%, #151f2c);
-  --line-strong: #25374d;
-  --line-soft: color-mix(in oklab, #25374d 50%, #151f2c);
+  --line: #1d2733;
+  --line-strong: #2b3847;
+  --line-soft: #161e29;
+
+  --tone: oklch(0.83 0.085 var(--h, 236));
 
   --font-sans: "Schibsted Grotesk Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", Consolas, monospace;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-display: "Archivo Variable", "Schibsted Grotesk Variable", system-ui, sans-serif;
 
   --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.86rem);
   --step-0: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
@@ -31,10 +33,10 @@
   --step-4: clamp(2.6rem, 1.9rem + 3.4vw, 5rem);
   --step-5: clamp(2.5rem, 1.5rem + 5vw, 6.4rem);
 
-  --page: 1240px;
+  --page: 77.5rem;
   --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
   --radius: 10px;
-  --header-h: 60px;
+  --header-h: 3.75rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -56,20 +58,14 @@ html {
   background: var(--surface);
 }
 
+html:has([data-stage]) {
+  font-size: clamp(100%, min(0.8vw, 1.42vh), 150%);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 body {
@@ -172,29 +168,20 @@ pre {
   letter-spacing: 0;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.95rem;
-  font-weight: 500;
+.display {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 1.3rem + 3.7vw, 4.6rem);
+  font-stretch: 125%;
+  font-weight: 780;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.lede {
+  max-width: 46ch;
+  font-size: var(--step-1);
+  line-height: 1.55;
   color: var(--muted);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 1.75rem;
-  height: 1px;
-  background: var(--secondary);
-}
-
-.it {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: var(--primary);
-  padding-right: 0.04em;
 }
 
 .sr-only {
@@ -324,10 +311,6 @@ pre.astro-code code {
   font-size: inherit;
 }
 
-.wl {
-  display: block;
-}
-
 .word {
   display: inline-block;
   overflow: hidden;
@@ -340,12 +323,18 @@ pre.astro-code code {
   display: inline-block;
 }
 
-.motion [data-reveal] {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(24px);
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: var(--primary);
 }
 
-.motion [data-lines] {
-  visibility: hidden;
+.more svg {
+  transition: translate 280ms var(--ease-out);
+}
+
+.more:hover svg {
+  translate: 0.25rem 0;
 }
