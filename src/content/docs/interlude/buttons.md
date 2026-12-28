@@ -27,6 +27,8 @@ The `exit` section and the `players` section take the same settings.
 
 ## Actions
 
+![Buttons that open a link](/shots/interlude/links.webp)
+
 | Action | What it does |
 | --- | --- |
 | `player: <command>` | The player runs a command, with their own permissions |
@@ -70,3 +72,6 @@ Cooldowns are kept in memory and start over when the server restarts. For a real
 ## What a click has to pass
 
 The server checks every click again, whatever the player's game shows: the menu's permission, the button's permission, the form, the question and the cooldown. The actions only run after all of them.
+
+![A button that needs a rank](/shots/interlude/locked-by-rank.webp)
+![A button that asks first](/shots/interlude/asks-first.webp)

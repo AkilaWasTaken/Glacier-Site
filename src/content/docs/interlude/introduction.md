@@ -14,6 +14,8 @@ Interlude is free and open source. Download it on [BuiltByBit](https://builtbybi
 
 ## How players open it
 
+![The server menu button on the pause screen](/shots/interlude/pause.webp)
+
 | Way | What happens |
 | --- | --- |
 | Esc | Your button is on the pause screen |
@@ -24,6 +26,8 @@ Interlude is free and open source. Download it on [BuiltByBit](https://builtbybi
 The pause screen has a few limits that come from the game. See [the pause screen](/docs/interlude/pause-screen).
 
 ## What comes with it
+
+![The menu behind it](/shots/interlude/server-menu.webp)
 
 | Menu | What it shows |
 | --- | --- |

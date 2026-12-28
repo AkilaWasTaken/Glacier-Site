@@ -60,6 +60,8 @@ Run `/interlude reload` after editing.
 
 ## Text
 
+![A menu that's mostly text](/shots/interlude/rules.webp)
+
 | Write | Get |
 | --- | --- |
 | `&#A0B4C8`, `&l` | A hex colour, bold |
@@ -76,6 +78,8 @@ Tags that click or run something are left as plain text, because a placeholder c
 
 `players` works like a button, with `{target}` for the player on it. It has to have actions. `menus/players.yml` is a working example.
 
+![One button for each player online](/shots/interlude/whos-online.webp)
+
 ```yaml
 players:
   text: "{target}"
@@ -87,6 +91,8 @@ players:
 Players your vanish plugin hides from the viewer aren't listed. The list has no pages, so it gets long with hundreds of players online.
 
 ## Opening on join
+
+![The welcome menu on a first visit](/shots/interlude/welcome.webp)
 
 `join` in `settings.yml` picks the menu and when it opens:
 

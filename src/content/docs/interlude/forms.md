@@ -36,6 +36,8 @@ buttons:
 
 ## Field types
 
+![A choice, a slider, a text box and a tick box](/shots/interlude/contact-staff.webp)
+
 | Type | Settings | What goes into the action |
 | --- | --- | --- |
 | `text` | `max-length` (100), `lines` (1), `required` (true), `one-word` (false) | What the player wrote |
@@ -54,6 +56,8 @@ If a required box is empty, the form opens again with a note at the top and keep
 ## Answers in commands
 
 Text goes into a command the way the player typed it, so put longer text at the end, such as `player: msg {target} {note}`.
+
+![The same form as staff read it in chat](/shots/interlude/staff-chat.webp)
 
 > [!WARNING]
 > Set `one-word: true` on every text field that goes into a command as a name. It refuses spaces and `@`, so nobody can add arguments or select every player.
