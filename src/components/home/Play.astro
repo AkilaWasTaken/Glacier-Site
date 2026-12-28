@@ -1,0 +1,227 @@
+---
+import config from "../../../site.config";
+import Icon from "../ui/Icon.astro";
+import Words from "../ui/Words.astro";
+
+const { title, lede, link } = config.play;
+---
+
+<section class="play" id="play">
+  <div class="wrap grid">
+    <div class="text">
+      <h2 class="display" data-lines aria-label={title}><Words text={title} /></h2>
+      <p class="lede" data-reveal>{lede}</p>
+      <div class="state" data-reveal>
+        <p role="status" data-four-status>Pick a column.</p>
+        <button class="btn btn-ghost" type="button" data-four-reset>New game</button>
+      </div>
+      <a class="more" href={link.href} data-reveal>{link.label} <Icon name="arrow" size={16} /></a>
+    </div>
+    <div class="board" data-four role="group" aria-label="Four in a Row board">
+      {
+        Array.from({ length: 7 }, (_, col) => (
+          <button type="button" data-col={col} aria-label={`Column ${col + 1}, empty`}>
+            {Array.from({ length: 6 }, () => (
+              <i />
+            ))}
+          </button>
+        ))
+      }
+      <noscript>Turn on JavaScript to play.</noscript>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { choose, COLS, empty, full, landing, ROWS, winning } from "../../scripts/home/four";
+
+  const root = document.querySelector<HTMLElement>("[data-four]")!;
+  const status = document.querySelector<HTMLElement>("[data-four-status]")!;
+  const columns = [...root.querySelectorAll<HTMLButtonElement>("button")];
+  const holes = columns.map((column) => [...column.querySelectorAll("i")]);
+  let board = empty();
+  let over = false;
+  let busy = false;
+  let round = 0;
+
+  const say = (text: string): void => {
+    status.textContent = text;
+  };
+
+  const label = (col: number): void => {
+    const discs = Array.from({ length: ROWS }, (_, row) => board[(ROWS - 1 - row) * COLS + col]).filter(Boolean);
+    columns[col]!.setAttribute("aria-label", `Column ${col + 1}, ${discs.length ? discs.map((disc) => (disc === 1 ? "yellow" : "red")).join(", ") + " from the bottom" : "empty"}`);
+  };
+
+  const drop = (col: number, side: 1 | 2): void => {
+    const cell = landing(board, col);
+    board[cell] = side;
+    const row = Math.floor(cell / COLS);
+    const disc = document.createElement("b");
+    disc.className = side === 1 ? "you" : "page";
+    disc.style.setProperty("--fall", String(row + 1));
+    holes[col]![row]!.append(disc);
+    label(col);
+    const line = winning(board);
+    if (line) {
+      over = true;
+      root.classList.add("over");
+      line.forEach((at) => holes[at % COLS]![Math.floor(at / COLS)]!.classList.add("won"));
+      say(side === 1 ? "Four in a row. You win." : "Red got four. Play again?");
+    } else if (full(board)) {
+      over = true;
+      say("A draw. The board is full.");
+    }
+  };
+
+  columns.forEach((column, col) =>
+    column.addEventListener("click", () => {
+      if (over || busy) return;
+      if (landing(board, col) < 0) {
+        say("That column is full.");
+        return;
+      }
+      drop(col, 1);
+      if (over) return;
+      busy = true;
+      say("Red is thinking.");
+      const now = round;
+      setTimeout(() => {
+        if (now !== round) return;
+        busy = false;
+        drop(choose(board), 2);
+        if (!over) say("Your turn.");
+      }, 620);
+    }),
+  );
+
+  document.querySelector("[data-four-reset]")!.addEventListener("click", () => {
+    round += 1;
+    board = empty();
+    over = busy = false;
+    root.classList.remove("over");
+    holes.flat().forEach((hole) => {
+      hole.classList.remove("won");
+      hole.replaceChildren();
+    });
+    columns.forEach((_, col) => label(col));
+    say("Pick a column.");
+  });
+</script>
+
+<style>
+  .play {
+    padding-block: clamp(5rem, 14vh, 9rem);
+    overflow: clip;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(2.5rem, 7vw, 6rem);
+  }
+
+  h2 {
+    font-size: clamp(2.8rem, 1.6rem + 5.4vw, 6.4rem);
+  }
+
+  .lede {
+    margin-top: 1.4rem;
+  }
+
+  .state {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    min-height: 2.9rem;
+    margin-block: 2.2rem 1.6rem;
+    font-weight: 600;
+  }
+
+  .state p {
+    min-width: 13rem;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    justify-self: end;
+    width: min(100%, 39rem);
+    padding: 2.2%;
+    background: #2456d4;
+    box-shadow: 0 0.9rem 0 #173a94, 0 4rem 5rem -2rem rgb(0 0 0 / 0.7);
+  }
+
+  .board button {
+    display: grid;
+    overflow: hidden;
+    transition: background-color 160ms ease;
+  }
+
+  .board:not(.over) button:hover {
+    background: #3a69e2;
+  }
+
+  .board button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+  }
+
+  i {
+    position: relative;
+    display: block;
+    margin: 9%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #112668;
+  }
+
+  i :global(b) {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    animation: fall calc(150ms + var(--fall) * 62ms) cubic-bezier(0.55, 0, 0.85, 0.55);
+  }
+
+  i :global(.you) {
+    background: #ffd33c;
+  }
+
+  i :global(.page) {
+    background: #f0443e;
+  }
+
+  .over i:not(:global(.won)) :global(b) {
+    opacity: 0.38;
+    transition: opacity 400ms ease 200ms;
+  }
+
+  i:global(.won) {
+    box-shadow: 0 0 0 0.28rem #fff;
+  }
+
+  @keyframes fall {
+    from {
+      transform: translateY(calc(var(--fall) * -122%));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    i :global(b) {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .board {
+      justify-self: stretch;
+      width: 100%;
+    }
+  }
+</style>
