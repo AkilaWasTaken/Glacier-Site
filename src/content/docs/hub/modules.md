@@ -23,6 +23,8 @@ modules:
 
 The `/glacierhub` admin command: `help`, `modules`, `status` and `reload`. The module menu shows each module's state and lets staff with `glacierhub.staff.core.*` toggle them.
 
+![The module menu](/shots/hub/modules-menu.webp)
+
 ## Navigator
 
 `navigator` · `modules/navigator.yml`
@@ -58,6 +60,8 @@ Higher numbers go first. Players use `/queue join <server>`, `/queue leave` and 
 `cosmetics` · `modules/cosmetics.yml`
 
 Hats, wings, particle trails, pets, gadgets and death/kill effects, grouped into categories in one menu. 34 cosmetics come bundled. Each can be locked behind a permission, and the shop can sell those permissions. Gadgets share a `gadget-cooldown`.
+
+![Hats in the cosmetics menu](/shots/hub/cosmetics.webp)
 
 ## Points
 
@@ -111,6 +115,8 @@ One menu with top Points balances, top voters and the fastest time on each parko
 `friends` · `modules/friends.yml`
 
 Friend requests, a friends list and teleporting to friends with `/f`. Players see how many friends are online when they join. Settings include `max-friends` (0 for no limit), `request-cooldown` and `teleport-cooldown`.
+
+![An accepted request and the friends list](/shots/hub/friends.webp)
 
 ## Vote Rewards
 
@@ -185,6 +191,8 @@ All of it is limited by `general.worlds` and `general.excluded-worlds`.
 
 Stops block breaking and placing, damage, hunger, item drops, pickups, interaction and weather, and can lock the time of day. Each protection can be turned on separately and has its own message. `glacierhub.staff.protections.bypass` ignores all of them. Uses the same world scope as Utilities.
 
+![What players see when something is blocked](/shots/hub/protections.webp)
+
 ## Spawn
 
 `spawn` · `modules/spawn.yml`
@@ -202,6 +210,8 @@ Hotbar items that run commands. Each has a slot, material, name, lore, permissio
 `scoreboard` · `modules/scoreboard.yml`
 
 A sidebar that updates without flickering, with PlaceholderAPI support. Players can toggle it with `/sb`. Not available on Folia.
+
+![The sidebar and the tab list](/shots/hub/scoreboard-tab.webp)
 
 ## Tab
 

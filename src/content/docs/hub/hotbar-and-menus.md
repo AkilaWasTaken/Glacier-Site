@@ -10,6 +10,8 @@ Custom Items puts items in the hotbar that run commands. Custom GUI builds menus
 
 ## A hotbar item
 
+![The navigator as a hotbar item](/shots/hub/hotbar-item.webp)
+
 ```yaml
 general:
   lock-items: true
@@ -44,6 +46,8 @@ Items are tagged internally, so a player who renames another item to "Server Men
 The navigator compass, the PvP sword, the player hider and your custom items all claim hotbar slots through one coordinator. If two features want the same slot, the later claim is layered on top, and the earlier item comes back when that feature stops. Whatever was in the slot before is saved to the recovery folder first.
 
 ## A menu
+
+![A menu button with its name and lore](/shots/hub/menu-parkour.webp)
 
 Menus live under `menus:` in `customgui.yml` and open with `/gui <name>`:
 

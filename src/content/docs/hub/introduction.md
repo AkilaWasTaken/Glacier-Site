@@ -12,6 +12,8 @@ Version 2.0.0 is a full rewrite of 1.x. The shared library and the ProtocolLib r
 
 ## What you get
 
+![The server menu](/shots/hub/menu-cosmetics.webp)
+
 | Area | Modules |
 | --- | --- |
 | Moving players around | `navigator`, `queue`, `spawn` |

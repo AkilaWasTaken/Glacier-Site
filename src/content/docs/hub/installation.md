@@ -51,6 +51,8 @@ Before PvP mode or a hotbar item replaces part of an inventory, the original is 
 
 ## Checking it worked
 
+![Every module running](/shots/hub/status.webp)
+
 ```text
 /glacierhub status
 /glacierhub modules

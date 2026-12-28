@@ -19,6 +19,8 @@ Server names in GlacierHub must match the names in your proxy config exactly.
 
 ## Adding a server to the menu
 
+![Three servers in the navigator](/shots/hub/navigator.webp)
+
 Each entry in `navigator.yml` is one item in the menu:
 
 ```yaml

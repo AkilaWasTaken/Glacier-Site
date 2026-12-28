@@ -32,6 +32,8 @@ Add `-s` to run silently, which is what the bundled reward commands do.
 
 ## Daily login rewards
 
+![A daily reward, paid on join](/shots/hub/daily-reward.webp)
+
 `rewards.yml` maps a streak day to commands. Anything works as a reward, not just Points:
 
 ```yaml
@@ -68,6 +70,8 @@ Test it without a voting site:
 ```
 
 ## The shop
+
+![A trail in the shop, with its price in Points](/shots/hub/shop.webp)
 
 Every entry has a price and a list of console commands to run when it's bought:
 
@@ -113,3 +117,5 @@ courses:
 ## Leaderboards
 
 The `leaderboards` module reads from Points, Vote Rewards and Parkour, so there's nothing to wire up. Players open it with `/lb`.
+
+![The leaderboards menu](/shots/hub/top-voters.webp)
