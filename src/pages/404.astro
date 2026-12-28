@@ -11,8 +11,7 @@ for (const doc of docs) books[doc.data.product] ??= docHref(doc);
 
 <Base title="Not found">
   <section class="wrap lost">
-    <p class="eyebrow">404</p>
-    <h1>That page melted.</h1>
+    <h1 class="display">That page melted.</h1>
     <p>The link may be from an older release. Search the docs or head back to the start.</p>
     <div class="actions">
       <a class="btn btn-solid" href="/docs">Documentation <Icon name="arrow" /></a>
@@ -41,13 +40,7 @@ for (const doc of docs) books[doc.data.product] ??= docHref(doc);
     gap: 1rem;
   }
 
-  h1 {
-    font-size: var(--step-4);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-  }
-
-  p:not(.eyebrow) {
+  p {
     max-width: 44ch;
     color: var(--muted);
   }

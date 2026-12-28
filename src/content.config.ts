@@ -22,7 +22,6 @@ const plugins = defineCollection({
     summary: z.string(),
     docsBlurb: z.string(),
     store: z.url(),
-    // Only the free, open source plugins have one.
     source: z.url().optional(),
     stats: z
       .object({

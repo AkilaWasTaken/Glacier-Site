@@ -11,13 +11,16 @@ const { links, legal, colophon } = config.footer;
     <nav aria-label="Footer">
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
-    <span class="mono note">&copy; {config.studio.year} {config.studio.name} · {legal}</span>
+    <span class="note">&copy; {config.studio.year} {config.studio.name}. {legal}.</span>
   </div>
-  <p class="wrap colophon">{colophon}</p>
+  <div class="wrap"><p class="colophon">{colophon}</p></div>
 </footer>
 
 <style>
   .footer {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
     padding-block: 2rem;
     border-top: 1px solid var(--line-soft);
   }
@@ -55,7 +58,7 @@ const { links, legal, colophon } = config.footer;
 
   .note {
     margin-left: auto;
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     color: var(--faint);
   }
 

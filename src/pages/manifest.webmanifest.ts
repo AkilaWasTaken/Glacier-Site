@@ -21,8 +21,8 @@ export const GET: APIRoute = () =>
       short_name: config.studio.shortName,
       start_url: "/",
       display: "standalone",
-      background_color: "#151F2C",
-      theme_color: "#151F2C",
+      background_color: "#0A0E14",
+      theme_color: "#0A0E14",
       icons: [
         { src: config.studio.icon, sizes: icoSizes(config.studio.icon), type: config.studio.icon.endsWith(".ico") ? "image/x-icon" : undefined },
         { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },

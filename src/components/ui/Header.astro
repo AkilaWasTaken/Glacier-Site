@@ -1,7 +1,6 @@
 ---
 import config from "../../../site.config";
 import { isExternal } from "../../lib/text";
-import Icon from "./Icon.astro";
 import Wordmark from "./Wordmark.astro";
 
 const { nav, action } = config.header;
@@ -20,8 +19,8 @@ const external = (href: string) => (isExternal(href) ? { target: "_blank", rel: 
         ))
       }
     </nav>
-    <a class="go" href={action.href} {...external(action.href)} data-magnetic>
-      {action.label} <Icon name="arrow" size={14} />
+    <a class="go" href={action.href} {...external(action.href)}>
+      {action.label}
     </a>
   </div>
 </header>
@@ -54,10 +53,9 @@ const external = (href: string) => (isExternal(href) ? { target: "_blank", rel: 
   }
 
   .header:global(.is-stuck) .inner {
-    width: min(100%, 760px);
+    width: min(100%, 51.25rem);
     border-color: var(--line);
-    background: color-mix(in oklab, var(--surface-sunk) 78%, transparent);
-    backdrop-filter: blur(14px) saturate(140%);
+    background: color-mix(in oklab, var(--surface-sunk) 90%, transparent);
   }
 
   nav {
@@ -70,7 +68,7 @@ const external = (href: string) => (isExternal(href) ? { target: "_blank", rel: 
     padding: 0.4rem 0.8rem;
     border-radius: 999px;
     font-size: 0.88rem;
-    color: var(--muted);
+    color: rgb(238 244 250 / 0.82);
     transition: color 0.2s;
   }
 

@@ -24,11 +24,9 @@ const loadFonts = (): Promise<Parameters<typeof satori>[1]["fonts"]> =>
   (fonts ??= Promise.all([
     fontFile("@fontsource/schibsted-grotesk", "schibsted-grotesk-latin-400-normal.woff"),
     fontFile("@fontsource/schibsted-grotesk", "schibsted-grotesk-latin-700-normal.woff"),
-    fontFile("@fontsource/instrument-serif", "instrument-serif-latin-400-italic.woff"),
-  ]).then(([regular, bold, serif]) => [
+  ]).then(([regular, bold]) => [
     { name: "Grotesk", data: regular, weight: 400, style: "normal" },
     { name: "Grotesk", data: bold, weight: 700, style: "normal" },
-    { name: "Serif", data: serif, weight: 400, style: "italic" },
   ]));
 
 const shard = (scale: number, angle: number, light: string, mid: string, dark: string): string => `
@@ -80,11 +78,7 @@ function titleNodes(title: string): Node[] {
     .replace(/\n/g, " ")
     .split(" ")
     .filter(Boolean)
-    .map((word) =>
-      word.startsWith("_")
-        ? h("span", { fontFamily: "Serif", fontStyle: "italic", fontWeight: 400, color: "#A0B4C8", marginRight: 18 }, word.replace(/_/g, ""))
-        : h("span", { marginRight: 18 }, word),
-    );
+    .map((word) => h("span", { marginRight: 18 }, word));
 }
 
 export interface OgInput {
@@ -102,7 +96,7 @@ export async function renderOg({ label, title, subtitle }: OgInput): Promise<Buf
       height: 630,
       display: "flex",
       position: "relative",
-      background: "#151F2C",
+      background: "#0A0E14",
       fontFamily: "Grotesk",
       color: "#E2E8F0",
       padding: "64px 72px",
@@ -115,7 +109,7 @@ export async function renderOg({ label, title, subtitle }: OgInput): Promise<Buf
         width: 760,
         height: 760,
         borderRadius: 760,
-        background: "radial-gradient(circle, rgba(100,127,156,0.28), rgba(21,31,44,0) 65%)",
+        background: "radial-gradient(circle, rgba(100,127,156,0.28), rgba(10,14,20,0) 65%)",
       }),
       h("img", { position: "absolute", left: 830, top: 100, width: 320, height: 420 }, undefined, { src: dataUri(crystal) }),
       h("div", { display: "flex", flexDirection: "column", justifyContent: "space-between", width: 740, height: 502 }, [
