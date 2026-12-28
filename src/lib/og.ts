@@ -88,7 +88,7 @@ export interface OgInput {
 }
 
 export async function renderOg({ label, title, subtitle }: OgInput): Promise<Buffer> {
-  const host = new URL(config.studio.url).host;
+  const host = new URL(config.studio.url).host.replace(/^www\./, "");
   const tree = h(
     "div",
     {

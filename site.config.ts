@@ -7,9 +7,9 @@ export default defineSiteConfig({
     name: "Glacier Labs",
     shortName: "Glacier",
     icon: "/favicon.ico",
-    tagline: "Minecraft plugin studio",
-    description: "Glacier Labs is a small Minecraft plugin studio. We build {pluginNames} for Paper, Folia and the proxies in front of them.",
-    url: "https://glacierlabs.dev",
+    tagline: "Minecraft plugins and server software",
+    description: "We make plugins for Paper, Folia and proxies, and Axion, a faster Minecraft server to run them on. Lobbies, staff tools, auctions and games. Some are free.",
+    url: "https://www.glacierlabs.dev",
     year: 2026,
   },
 

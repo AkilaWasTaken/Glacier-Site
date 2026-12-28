@@ -13,9 +13,19 @@ interface Props {
 }
 
 const totals = await getTotals();
-const { title, description = fill(config.studio.description, totals), chrome = "site", image = "/og/index.png" } = Astro.props;
+const { title, description = fill(config.studio.description, totals), chrome = "site", image = "/og.jpg" } = Astro.props;
 const fullTitle = title ? `${title} · ${config.studio.shortName}` : `${config.studio.name}: ${config.studio.tagline}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// The build sees file names, but Vercel serves these pages without them.
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, "") || "/";
+const canonical = new URL(path, Astro.site);
+const imageAlt = title ? fullTitle : `${config.studio.name}: ${config.hero.title}`;
+const siteName = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: config.studio.name,
+  alternateName: [config.studio.shortName, "GlacierLabs"],
+  url: new URL("/", Astro.site),
+});
 const imageUrl = new URL(image, Astro.site);
 ---
 
@@ -40,8 +50,10 @@ const imageUrl = new URL(image, Astro.site);
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={imageUrl} />
+    {path === "/" && <script is:inline type="application/ld+json" set:html={siteName} />}
     <script is:inline>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
     </script>
