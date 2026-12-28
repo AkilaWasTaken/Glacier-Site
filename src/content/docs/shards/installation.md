@@ -52,6 +52,8 @@ SQLite works with no setup. Balances, history, shop limits, daily earnings, rewa
 
 ## Checking it worked
 
+![Every module running](/shots/shards/status.webp)
+
 ```text
 /glaciershards status
 /shardzone status

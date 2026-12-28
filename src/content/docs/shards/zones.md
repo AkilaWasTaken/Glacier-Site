@@ -11,6 +11,8 @@ Zones are saved in `plugins/GlacierShards/zones.yml`. Make them in-game with the
 
 ## Making a zone
 
+![Setting the payout in the zone editor](/shots/shards/zone-editor.webp)
+
 ### A box
 
 1. `/shardzone wand` gives you the wand. Left-click one corner, right-click the opposite one. `/shardzone pos1` and `pos2` do the same from where you stand.
@@ -70,6 +72,8 @@ A player who steps out and returns to the same zone within `progress-grace` (30 
 
 ## Multipliers and boosts
 
+![A boost, announced in chat](/shots/shards/boost.webp)
+
 ```yaml
 multipliers:
   vip:
@@ -109,6 +113,8 @@ With a `max-balance` in `modules/wallet.yml`, payouts and milestones are cut dow
 
 ## What players see
 
+![Standing in a zone: the title and the boss bar](/shots/shards/why-bossbar.webp)
+
 | Option | Shows |
 | --- | --- |
 | `display.bossbar` | The zone, the next payout and a countdown |
@@ -129,6 +135,8 @@ Sounds and particles for payouts, entering, leaving and milestones are under `ef
 ## Menus
 
 `/shardzone browse` is for players. It lists every open zone with what it pays them after their rank and the boost, how many players are inside, and which ones need a permission. With `browser.teleport: true`, clicking a zone takes them there.
+
+![The zone list with your own multiplier](/shots/shards/zone-browse.webp)
 
 `/shardzone menu` is for staff. It lists every zone with its payout and how many are inside. Left-click to edit, right-click to teleport. The editor changes amount, interval and priority with clicks (shift-click for bigger amount and interval steps), toggles the zone, renames it and sets its permission from chat, outlines it with particles, teleports you there and deletes it with a double click.
 

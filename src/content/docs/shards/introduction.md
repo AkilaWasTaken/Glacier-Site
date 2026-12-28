@@ -14,6 +14,8 @@ It shares its architecture with [GlacierHub](/docs/hub/introduction), [GlacierSt
 
 Players only need `/shards`. It opens the shard menu: their head with balance, rank, today's zone earnings and lifetime totals, the zone they're in with a live countdown, and buttons for the shop, the daily reward, the leaderboard, history, sending shards and writing a note. Buttons for modules that are off, or that the player can't use, aren't shown.
 
+![The shard menu](/shots/shards/hero-menu.webp)
+
 ## How a payout is worked out
 
 1. **The zone.** Each zone pays its own amount every interval, 1 shard every 60 seconds by default. Where zones overlap, the highest priority the player is allowed into wins.

@@ -11,9 +11,13 @@ label: Wallet and rewards
 
 `/shards` opens one menu for everything. The player's head shows their balance, rank, today's zone earnings and lifetime totals. Below it are buttons for zones, the shop, the daily reward, the leaderboard, history, sending shards, writing a note, and whether a boost is running. The menu updates every second, so the zone countdown stays live while it's open.
 
+![The shard menu](/shots/shards/shard-menu.webp)
+
 Buttons for modules that are off, or that the player can't use, aren't shown. Set `menu.open-on-command: false` in `modules/wallet.yml` to show the balance in chat instead.
 
 ## Payments
+
+![Sending shards to a player](/shots/shards/send-shards.webp)
 
 ```text
 /shards pay Sam 2.5k
@@ -37,9 +41,13 @@ The receiver's `max-balance` is checked before anything is taken, so shards can'
 
 `/shards withdraw 500` takes 500 shards and hands over a paper note worth 500. Players can trade it, sell it or keep it in a chest. Whoever right-clicks it gets the shards.
 
+![Writing a note](/shots/shards/note.webp)
+
 Every note has its own ID in storage, deleted when it's redeemed. If someone duplicates a note, only the first copy pays and the rest crumble. Notes share the payment cooldown, and `notes.minimum` sets the smallest one.
 
 ## Staff tools
+
+![Managing a player's wallet](/shots/shards/staff-menu.webp)
 
 | Command | Does |
 | --- | --- |
@@ -54,6 +62,8 @@ Every change is written to the player's history with who made it.
 ## The daily reward
 
 `/sharddaily` opens a calendar. Claiming on days in a row walks the player along it.
+
+![Day five, ready to claim](/shots/shards/daily.webp)
 
 ```yaml
 calendar:
@@ -81,11 +91,15 @@ Days follow `time-zone` in `settings.yml`.
 
 `/shardtop` opens the richest players with their heads, 28 per page, and a button that jumps to your own rank. `/shardtop chat` lists the top 10 in chat.
 
+![The richest players](/shots/shards/leaderboard.webp)
+
 The board is rebuilt every `refresh-rate` (60 seconds), not on every change, so it stays light on big servers. Between rebuilds the menu, the chat list and the `%glaciershardstop_...%` placeholders all show the same snapshot. Names in `hidden-players` are left off, such as staff test accounts.
 
 ## History
 
 `/shardhistory` lists every change to a player's shards: zone payouts, payments, purchases, sales, refunds, notes, daily rewards and staff changes, each with the balance after it.
+
+![Every change, who made it and the balance after](/shots/shards/history.webp)
 
 ```text
 +93 Shards    AFK zone · Spawn AFK · 62 payouts

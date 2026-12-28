@@ -77,6 +77,8 @@ items:
 
 With `price-lore: true`, every item gets the price, the purchase limit and when it resets, and either "Click » Buy" or how many more shards the player needs. The lore is worked out for each player when the page opens.
 
+![An Elytra limited to one per player](/shots/shards/shop.webp)
+
 Items at or above `confirm-above` (5,000) open a confirm menu that shows the balance left after buying. An item can ask on its own with `confirm: true`.
 
 ## Before anything is charged
@@ -91,6 +93,8 @@ The permission, the limit, the balance and the inventory space are all checked f
 If handing the item over fails anyway, the shards are refunded and the console says why. The refund shows in the player's history.
 
 ## Selling to the shop
+
+![Selling wheat for shards](/shots/shards/sell.webp)
 
 ```yaml
   s:
