@@ -22,7 +22,7 @@ console:
     - warn: "✖ No player called Notch has joined this server."
 
 stats:
-  commands: 7
+  commands: 8
   apiHooks: 6
   events: 8
 
@@ -63,3 +63,7 @@ modules:
     name: "Rewards"
     status: new
     summary: "A daily reward calendar with streaks and reminders."
+  - id: holograms
+    name: "Holograms"
+    status: new
+    summary: "Leaderboard, boost and zone holograms, with DecentHolograms."

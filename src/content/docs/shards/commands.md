@@ -1,6 +1,6 @@
 ---
 title: Commands and permissions
-description: All 7 GlacierShards commands, their subcommands and aliases, and every permission node.
+description: All 8 GlacierShards commands, their subcommands and aliases, and every permission node.
 product: shards
 section: Reference
 order: 2
