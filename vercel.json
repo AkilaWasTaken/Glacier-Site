@@ -5,6 +5,9 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "headers": [
+    { "source": "/films/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ],
   "redirects": [
     { "source": "/discord", "destination": "https://discord.glacierlabs.dev", "permanent": false }
   ]
