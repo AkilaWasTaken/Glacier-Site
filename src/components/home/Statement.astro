@@ -1,33 +1,21 @@
 ---
 import config from "../../../site.config";
-
-const { label, text } = config.about;
 ---
 
 <section class="statement wrap" id="about">
-  <p class="eyebrow" data-reveal>{label}</p>
-  <p class="text" data-statement>
-    {
-      text.split(" ").map((word) => (
-        <>
-          <span class="sw">{word}</span>{" "}
-        </>
-      ))
-    }
-  </p>
+  <p data-statement>{config.about.text.split(" ").map((word) => <><span class="sw">{word}</span>{" "}</>)}</p>
 </section>
 
 <style>
   .statement {
-    padding-block: clamp(7rem, 18vh, 12rem);
+    padding-block: clamp(8rem, 24vh, 15rem) clamp(6rem, 18vh, 11rem);
   }
 
-  .text {
-    max-width: 26ch;
-    margin-top: 1.75rem;
-    font-size: clamp(1.9rem, 1rem + 3.4vw, 4.2rem);
-    font-weight: 600;
-    line-height: 1.08;
-    letter-spacing: -0.04em;
+  p {
+    max-width: 22em;
+    font-size: clamp(1.6rem, 1rem + 2.3vw, 2.9rem);
+    font-weight: 560;
+    line-height: 1.28;
+    letter-spacing: -0.022em;
   }
 </style>

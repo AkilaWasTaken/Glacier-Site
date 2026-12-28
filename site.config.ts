@@ -19,8 +19,9 @@ export default defineSiteConfig({
 
   header: {
     nav: [
-      { label: "Approach", href: "/#approach" },
-      { label: "Work", href: "/#work" },
+      { label: "Plugins", href: "/#work" },
+      { label: "Play", href: "/#play" },
+      { label: "Rules", href: "/#rules" },
       { label: "API", href: "/#api" },
       { label: "Docs", href: "/docs" },
     ],
@@ -28,23 +29,19 @@ export default defineSiteConfig({
   },
 
   hero: {
-    eyebrow: "Glacier Labs · Minecraft plugin studio",
-    title: "We build the software\nservers _run _on.",
+    title: "We build the software servers run on.",
     lede: "A small dev team making plugins for Paper, Folia and proxies. Careful engineering, configs that survive updates, and nothing that breaks when the server does.",
     primary: { label: "See our work", href: "#work" },
     secondary: { label: "Read the docs", href: "/docs" },
-    footLeft: "Glacier Labs",
-    footRight: "Paper · Folia · Velocity · 1.13.2 → 26.x",
+    hint: "Scroll to go inside",
   },
 
   about: {
-    label: "Who we are",
     text: "We care about the parts players never see. Inventories that survive a crash, configs that survive an update, and code that behaves the same on Folia as it does on Paper.",
   },
 
   rules: {
-    label: "How we work",
-    title: "Five rules we\n_don't _break.",
+    title: "Five rules we don't break.",
     items: [
       {
         title: "Nothing gets lost",
@@ -75,22 +72,54 @@ export default defineSiteConfig({
   },
 
   projects: {
-    label: "Projects",
-    title: "What we've\n_shipped _so _far.",
+    title: "Our plugins",
     docsLinkLabel: "Read the docs",
     storeLabel: "Get it on BuiltByBit",
     freeLabel: "Download free on BuiltByBit",
     sourceLabel: "GitHub",
+    pictures: {
+      axion: ["/home/menu-axion.webp"],
+      hub: ["/home/menu-hub.webp"],
+      staff: ["/home/menu-staff.webp"],
+      market: ["/home/menu-market.webp"],
+      reports: ["/home/menu-reports.webp"],
+      shards: ["/home/menu-shards.webp"],
+      tabletop: ["/shots/tabletop/board-poker.webp", "/shots/tabletop/board-chess.webp", "/shots/tabletop/board-battleship.webp"],
+      interlude: ["/shots/interlude/pause.webp"],
+    },
+  },
+
+  speed: {
+    title: "The same tick, 8.7 ms sooner.",
+    lede: "Folia and Axion, built from the same commit and run on the same machine with the same farm world. A tick has 50 ms to spend. This is one tick, slowed down.",
+    budget: 50,
+    runs: [
+      { name: "Folia", ms: 24.4 },
+      { name: "Axion", ms: 15.7 },
+    ],
+    note: "20 players, 1,200 animals, 200 villagers and rows of hoppers. Both held 20 TPS. Axion used 36% less time per tick and 20% less CPU.",
+    link: { label: "How we measured it", href: "/docs/axion/performance" },
+  },
+
+  play: {
+    title: "Your move.",
+    lede: "GlacierTabletop puts twelve games on a screen in front of your players. Here's one of them, Four in a Row. You're yellow, and this page is red.",
+    link: { label: "See all twelve", href: "/docs/tabletop/games" },
+  },
+
+  consoles: {
+    title: "What it looks like from the console.",
+    lede: "Pick a plugin and watch it start.",
   },
 
   modules: {
-    label: "{modules} modules between them",
-    link: { label: "Browse the list →", href: "/docs/hub/modules" },
+    title: "{modules} modules between them.",
+    hint: "Point at one to see what it does.",
+    touchHint: "Tap one to read about it.",
   },
 
   logbook: {
-    label: "Logbook",
-    title: "What we've been\n_up _to.",
+    title: "What we've been up to.",
     note: "Pulled from our commit history. No roadmap promises, just what actually landed.",
     stats: [
       { value: 207, label: "commits" },
@@ -116,8 +145,7 @@ export default defineSiteConfig({
   },
 
   api: {
-    label: "For developers",
-    title: "An API you'll\n_actually enjoy.",
+    title: "An API you'll actually enjoy.",
     lede: "Our plugins ship a Java API inside the JAR. Depend on it with provided scope, listen to events, and call features through optional getters that go empty when a module is off. No reflection, no shading, no surprises.",
     facts: [
       { value: "{apiHooks}", label: "feature interfaces" },
@@ -243,8 +271,7 @@ export default defineSiteConfig({
   },
 
   contact: {
-    label: "Say hello",
-    title: "Running a server?\nCome _say _hi.",
+    title: "Running a server? Come say hi.",
     lede: "Questions, bug reports, feature ideas, or just want to see what we're working on next. The Discord is where the team hangs out.",
     primary: { label: "Join the Discord", href: discord },
     secondary: { label: "Browse the docs", href: "/docs" },
@@ -274,7 +301,7 @@ export default defineSiteConfig({
     ],
     legal: "Not affiliated with Mojang",
     colophon:
-      "Set in Schibsted Grotesk, Instrument Serif and JetBrains Mono. The crystal is rendered live with three.js; the posters are our real release threads. Built with Astro.",
+      "Set in Archivo, Schibsted Grotesk and JetBrains Mono. The glacier is drawn live with three.js, and the worlds are shots from our own trailers. Built with Astro.",
   },
 
   docs: {

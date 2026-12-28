@@ -29,44 +29,56 @@ export interface SiteConfig {
     action: Link;
   };
   hero: {
-    eyebrow: string;
     title: string;
     lede: string;
     primary: Link;
     secondary: Link;
-    footLeft: string;
-    footRight: string;
+    hint: string;
   };
   about: {
-    label: string;
     text: string;
   };
   rules: {
-    label: string;
     title: string;
     items: { title: string; body: string; detail: string }[];
   };
   projects: {
-    label: string;
     title: string;
     docsLinkLabel: string;
     storeLabel: string;
     freeLabel: string;
     sourceLabel: string;
+    pictures: Record<string, string[]>;
   };
-  modules: {
-    label: string;
+  speed: {
+    title: string;
+    lede: string;
+    budget: number;
+    runs: { name: string; ms: number }[];
+    note: string;
     link: Link;
   };
+  play: {
+    title: string;
+    lede: string;
+    link: Link;
+  };
+  consoles: {
+    title: string;
+    lede: string;
+  };
+  modules: {
+    title: string;
+    hint: string;
+    touchHint: string;
+  };
   logbook: {
-    label: string;
     title: string;
     note: string;
     stats: { value: number; label: string }[];
     entries: { date: string; project: string; text: string }[];
   };
   api: {
-    label: string;
     title: string;
     lede: string;
     facts: { value: string; label: string }[];
@@ -75,7 +87,6 @@ export interface SiteConfig {
     events: [name: string, detail: string][];
   };
   contact: {
-    label: string;
     title: string;
     lede: string;
     primary: Link;

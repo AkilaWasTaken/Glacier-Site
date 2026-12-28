@@ -1,28 +1,66 @@
 ---
 import Base from "../layouts/Base.astro";
 import Api from "../components/home/Api.astro";
-import Approach from "../components/home/Approach.astro";
+import Consoles from "../components/home/Consoles.astro";
 import Cta from "../components/home/Cta.astro";
 import Hero from "../components/home/Hero.astro";
 import Logbook from "../components/home/Logbook.astro";
-import Marquee from "../components/home/Marquee.astro";
-import Products from "../components/home/Products.astro";
+import Modules from "../components/home/Modules.astro";
+import Play from "../components/home/Play.astro";
+import Rules from "../components/home/Rules.astro";
+import Speed from "../components/home/Speed.astro";
 import Statement from "../components/home/Statement.astro";
+import Worlds from "../components/home/Worlds.astro";
 ---
 
 <Base>
+  <script is:inline>
+    if (
+      document.documentElement.classList.contains("motion") &&
+      !navigator.connection?.saveData &&
+      innerHeight > 540 &&
+      document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true })
+    )
+      document.documentElement.classList.add("live");
+  </script>
+  <canvas class="stage" data-stage aria-hidden="true"></canvas>
   <Hero />
-  <Statement />
-  <Approach />
-  <Products />
-  <Marquee />
-  <Logbook />
-  <Api />
+  <Worlds />
+  <div class="solid" data-solid>
+    <Statement />
+    <Speed />
+    <Play />
+    <Rules />
+    <Modules />
+    <Consoles />
+    <Api />
+    <Logbook />
+  </div>
   <Cta />
 </Base>
 
 <script>
-  import { initMotion } from "../scripts/motion";
+  import { initHome } from "../scripts/home/home";
 
-  initMotion();
+  initHome();
 </script>
+
+<style>
+  .stage {
+    position: fixed;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100lvh;
+  }
+
+  :global(.live) .stage {
+    display: block;
+  }
+
+  .solid {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+  }
+</style>
