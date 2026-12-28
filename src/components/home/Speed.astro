@@ -1,0 +1,152 @@
+---
+import config from "../../../site.config";
+import Icon from "../ui/Icon.astro";
+import Words from "../ui/Words.astro";
+
+const { title, lede, budget, runs, note, link } = config.speed;
+---
+
+<section class="speed wrap" id="speed">
+  <div class="head">
+    <h2 class="display" data-lines aria-label={title}><Words text={title} /></h2>
+    <p class="lede" data-reveal>{lede}</p>
+  </div>
+
+  <div class="race" data-race data-budget={budget} data-reveal>
+    {
+      runs.map((run, i) => (
+        <div class:list={["lane", { ours: i === runs.length - 1 }]} data-ms={run.ms} style={`--w:${(run.ms / budget) * 100}%`}>
+          <strong>{run.name}</strong>
+          <div class="track">
+            <i />
+          </div>
+          <span class="ms">
+            <b data-clock>{run.ms.toFixed(1)}</b> ms
+          </span>
+        </div>
+      ))
+    }
+    <div class="scale" aria-hidden="true">
+      <span>0</span>
+      <span>25</span>
+      <span>{budget} ms</span>
+    </div>
+  </div>
+
+  <div class="foot" data-reveal>
+    <p>{note}</p>
+    <a class="more" href={link.href}>{link.label} <Icon name="arrow" size={16} /></a>
+  </div>
+</section>
+
+<style>
+  .speed {
+    padding-block: clamp(5rem, 14vh, 9rem);
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.5rem 4rem;
+  }
+
+  .race {
+    container-type: inline-size;
+    display: grid;
+    gap: 1.1rem;
+    margin-top: clamp(2.5rem, 7vh, 4.5rem);
+  }
+
+  .lane {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) 6.5rem;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  strong {
+    font-size: 1.1rem;
+    font-weight: 620;
+    color: var(--muted);
+  }
+
+  .track {
+    --ms: calc((100cqw - 13.5rem) / 50);
+    height: clamp(3rem, 8vh, 4.75rem);
+    background: repeating-linear-gradient(90deg, transparent 0 2px, var(--surface-raised) 2px var(--ms));
+    overflow: hidden;
+  }
+
+  .track i {
+    display: block;
+    width: var(--w);
+    height: 100%;
+    background: repeating-linear-gradient(90deg, transparent 0 2px, #54687e 2px var(--ms));
+  }
+
+  .ours strong,
+  .ours .ms {
+    color: var(--tone);
+  }
+
+  .ours i {
+    background: repeating-linear-gradient(90deg, transparent 0 2px, var(--tone) 2px var(--ms));
+  }
+
+  .ms {
+    font-size: 1rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .ms b {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-stretch: 118%;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scale {
+    display: flex;
+    justify-content: space-between;
+    margin-inline: 5.75rem 7.75rem;
+    font-size: 0.86rem;
+    color: var(--faint);
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+    margin-top: 2.5rem;
+    color: var(--muted);
+  }
+
+  .foot p {
+    max-width: 62ch;
+  }
+
+  @media (max-width: 760px) {
+    .head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lane {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.4rem 1rem;
+    }
+
+    .track {
+      --ms: 2cqw;
+      grid-area: 2 / 1 / 3 / 3;
+    }
+
+    .scale {
+      margin-inline: 0;
+    }
+  }
+</style>
