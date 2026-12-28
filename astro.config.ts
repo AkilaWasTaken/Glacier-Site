@@ -1,7 +1,7 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import config from "./site.config";
-import { frostedSteel } from "./src/lib/shiki-theme";
+import { docsTheme } from "./src/lib/shiki-theme";
 
 export default defineConfig({
   site: config.studio.url,
@@ -15,13 +15,14 @@ export default defineConfig({
     }),
   ],
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+  devToolbar: { enabled: false },
   build: { format: "file" },
   redirects: {
     "/discord": config.links.discord,
   },
   markdown: {
     shikiConfig: {
-      theme: frostedSteel,
+      theme: docsTheme,
       wrap: false,
     },
   },

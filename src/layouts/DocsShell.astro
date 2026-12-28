@@ -1,8 +1,12 @@
 ---
+import "../styles/docs.css";
+import config from "../../site.config";
 import Base from "./Base.astro";
 import Sidebar from "../components/docs/Sidebar.astro";
 import Icon from "../components/ui/Icon.astro";
+import Search from "../components/ui/Search.astro";
 import Wordmark from "../components/ui/Wordmark.astro";
+import { hueFor } from "../lib/hues";
 
 interface Props {
   title: string;
@@ -16,127 +20,204 @@ const { title, description, product, current, image } = Astro.props;
 ---
 
 <Base title={title} description={description} chrome="bare" {...(image ? { image } : {})}>
-  <div class="shell" data-shell>
-    <div class="mobilebar">
-      <a href="/" aria-label="Glacier home"><Wordmark /></a>
-      <button type="button" class="toggle" aria-expanded="false" aria-controls="docs-sidebar" data-nav-toggle>
-        <Icon name="menu" size={18} />
-        <span class="sr-only">Menu</span>
-      </button>
+  <div class="shell" style={`--h:${hueFor(product)}`} data-shell>
+    <div class="top">
+      <div class="top-in">
+        {
+          product && (
+            <button type="button" class="toggle" aria-expanded="false" aria-controls="docs-sidebar" data-nav-toggle>
+              <Icon name="menu" size={18} />
+              <span class="sr-only">Menu</span>
+            </button>
+          )
+        }
+        <a class="home-link" href="/" aria-label={`${config.studio.name} home`}><Wordmark /></a>
+        <a class="link docs" href="/docs" aria-current={product ? undefined : "page"}>Docs</a>
+        <div class="find"><Search /></div>
+        <a class="link away" href="/">Website</a>
+        <a class="link away" href={config.links.discord} target="_blank" rel="noopener">Discord</a>
+      </div>
     </div>
 
-    <aside id="docs-sidebar" class="side" data-nav>
-      <Sidebar product={product} current={current} />
-    </aside>
-    <div class="scrim" data-nav-scrim></div>
-
-    <div class="content">
-      <slot />
+    <div class:list={["body", { split: product }]}>
+      {
+        product && (
+          <>
+            <aside id="docs-sidebar" class="side" data-nav>
+              <Sidebar product={product} current={current} />
+            </aside>
+            <div class="scrim" data-nav-scrim />
+          </>
+        )
+      }
+      <div class="content">
+        <slot />
+      </div>
     </div>
   </div>
 </Base>
 
 <script>
-  const shell = document.querySelector<HTMLElement>("[data-shell]");
-  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
-  const scrim = document.querySelector<HTMLElement>("[data-nav-scrim]");
-
-  const setOpen = (open: boolean): void => {
-    shell?.classList.toggle("is-open", open);
-    toggle?.setAttribute("aria-expanded", String(open));
-    document.body.style.overflow = open ? "hidden" : "";
-  };
-
-  toggle?.addEventListener("click", () => setOpen(!shell?.classList.contains("is-open")));
-  scrim?.addEventListener("click", () => setOpen(false));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setOpen(false);
-  });
-
-  const side = document.querySelector<HTMLElement>("[data-nav]");
-  const active = side?.querySelector<HTMLElement>('[aria-current="page"]');
-  if (side && active && window.matchMedia("(min-width: 901px)").matches) {
-    side.scrollTop = active.offsetTop - side.clientHeight / 2;
-  }
+  import "../scripts/docs";
 </script>
 
 <style>
   .shell {
-    display: grid;
-    grid-template-columns: 17.5rem minmax(0, 1fr);
     min-height: 100dvh;
+    background: var(--surface);
+    color: var(--highlight);
+    --edge: max(1.5rem, calc((100vw - 84rem) / 2));
+  }
+
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--top);
+    background: color-mix(in oklab, var(--surface) 82%, transparent);
+    backdrop-filter: blur(14px);
+    view-transition-name: top;
+  }
+
+  .top::before,
+  .top::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .top::after {
+    background: var(--tone);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .top::after {
+      animation: read linear both;
+      animation-timeline: scroll();
+    }
+  }
+
+  @keyframes read {
+    to {
+      transform: none;
+    }
+  }
+
+  .top-in {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 100%;
+    padding-inline: var(--edge);
+  }
+
+  .link {
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: color 160ms ease;
+  }
+
+  .link:hover,
+  .link[aria-current] {
+    color: var(--highlight);
+  }
+
+  .find {
+    margin-left: auto;
+  }
+
+  .body {
+    padding-inline: var(--edge);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 4rem;
+  }
+
+  .content {
+    min-width: 0;
+    view-transition-name: page;
   }
 
   .side {
     position: sticky;
-    top: 0;
-    height: 100dvh;
+    top: var(--top);
+    align-self: start;
+    max-height: calc(100dvh - var(--top));
+    margin-left: -0.7rem;
     overflow-y: auto;
-    border-right: 1px solid var(--line-soft);
-    background: var(--surface-sunk);
-    scrollbar-width: thin;
-    scrollbar-color: var(--line) transparent;
+    scrollbar-width: none;
+    view-transition-name: side;
   }
 
-  .mobilebar,
+  .toggle,
   .scrim {
     display: none;
   }
 
   @media (max-width: 900px) {
     .shell {
-      grid-template-columns: minmax(0, 1fr);
+      --edge: 1.25rem;
     }
 
-    .mobilebar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 3.5rem;
-      padding-inline: 1rem;
-      border-bottom: 1px solid var(--line-soft);
-      background: color-mix(in oklab, var(--surface) 88%, transparent);
-      backdrop-filter: blur(12px);
+    .top-in {
+      gap: 1rem;
+    }
+
+    .away {
+      display: none;
+    }
+
+    .split {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .toggle {
       display: grid;
       place-items: center;
-      width: 2.4rem;
-      height: 2.4rem;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      color: var(--muted);
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-inline: -0.65rem;
     }
 
     .side {
       position: fixed;
-      inset: 0 auto 0 0;
+      inset: var(--top) auto 0 0;
       z-index: 60;
       width: min(85vw, 19rem);
+      max-height: none;
+      margin: 0;
+      padding-inline: 0.6rem;
+      background: var(--surface);
+      visibility: hidden;
       transform: translateX(-102%);
-      transition: transform 0.45s var(--ease-out);
+      transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.4s;
+      view-transition-name: none;
     }
 
     .scrim {
       position: fixed;
-      inset: 0;
+      inset: var(--top) 0 0;
       z-index: 55;
       display: block;
-      background: rgb(8 12 18 / 0.6);
+      background: rgb(0 0 0 / 0.6);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s var(--ease-out);
+      transition: opacity 0.3s ease;
     }
 
-    .shell:global(.is-open) .side {
+    .is-open .side {
+      visibility: visible;
       transform: none;
     }
 
-    .shell:global(.is-open) .scrim {
+    .is-open .scrim {
       opacity: 1;
       pointer-events: auto;
     }

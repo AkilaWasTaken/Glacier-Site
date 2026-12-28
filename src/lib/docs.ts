@@ -61,6 +61,7 @@ export function neighbours(docs: readonly Doc[], current: Doc): { prev: Doc | un
 export function plainText(markdown: string): string {
   return markdown
     .replace(/```[\s\S]*?```/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/`([^`]*)`/g, "$1")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[#>*_|-]+/g, " ")

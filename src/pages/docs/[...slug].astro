@@ -21,7 +21,7 @@ interface Props {
 
 const { doc, prev, next } = Astro.props;
 const { headings } = await render(doc);
-const html = enhance(doc.rendered?.html ?? "");
+const html = await enhance(doc.rendered?.html ?? "");
 ---
 
 <Docs doc={doc} headings={headings} prev={prev} next={next} html={html} />
