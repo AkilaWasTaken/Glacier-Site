@@ -1,0 +1,544 @@
+---
+import config from "../../../site.config";
+import { getPlugins } from "../../lib/catalog";
+import { docHref, getDocs } from "../../lib/docs";
+import { hueFor } from "../../lib/hues";
+import Icon from "../ui/Icon.astro";
+import sharp from "sharp";
+
+const { projects } = config;
+const docs = await getDocs();
+const plugins = await Promise.all(
+  (await getPlugins()).map(async ({ id, data }) => ({
+    id,
+    ...data,
+    href: docHref(docs.find((doc) => doc.data.product === id)!),
+    pictures: await Promise.all(
+      (projects.pictures[id] ?? []).map(async (file) => {
+        const { width, height } = await sharp(`public${file}`).metadata();
+        return { src: file, width, height };
+      }),
+    ),
+    facts: data.figures ?? [
+      { value: data.modules.length, label: "Modules" },
+      { value: data.stats.commands, label: "Commands" },
+      { value: data.stats.events, label: "Events" },
+    ].filter((fact) => fact.value > 0),
+  })),
+);
+---
+
+<section class="worlds" id="work" aria-label={projects.title} data-worlds>
+  {
+    plugins.map((plugin) => (
+      <article class="world" id={plugin.id} style={`--h:${hueFor(plugin.id)}`} data-world={plugin.id}>
+        <div class="pane">
+          <img class="still" src={`/films/${plugin.id}.webp`} alt="" width="2560" height="1440" loading="lazy" />
+          <div class="inside wrap">
+            <div class:list={["pictures", plugin.id, { many: plugin.pictures.length > 1 }]} data-pictures aria-hidden="true">
+              <div class="tilt" data-tilt>
+                {plugin.pictures.map((picture) => (
+                  <img src={picture.src} alt="" width={picture.width} height={picture.height} loading="lazy" decoding="async" />
+                ))}
+              </div>
+            </div>
+            <div class="copy">
+              <p class="tag">{plugin.tagline}</p>
+              <h2 class="display" aria-label={plugin.name}>
+                {[...plugin.name].map((letter, i) => (
+                  <span class="cut" aria-hidden="true" style={`--i:${i}`}>
+                    <span>{letter}</span>
+                  </span>
+                ))}
+              </h2>
+              <div class="beats">
+                <div class="beat">
+                  <p>{plugin.summary}</p>
+                </div>
+                <div class="beat">
+                  <ul>
+                    {plugin.highlights.slice(0, 4).map((line) => (
+                      <li>{line}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div class="actions">
+                <a class="btn btn-solid" href={plugin.store} target="_blank" rel="noopener">
+                  {plugin.source ? projects.freeLabel : projects.storeLabel}
+                </a>
+                <a class="btn btn-ghost" href={plugin.href}>{projects.docsLinkLabel}</a>
+                {plugin.source && (
+                  <a class="btn btn-ghost" href={plugin.source} target="_blank" rel="noopener">
+                    {projects.sourceLabel} <Icon name="external" />
+                  </a>
+                )}
+              </div>
+            </div>
+            <dl class="facts">
+              {plugin.facts.map((fact) => (
+                <div>
+                  <dd>
+                    {"prefix" in fact ? fact.prefix : ""}
+                    {fact.value}
+                    {"suffix" in fact ? fact.suffix : ""}
+                  </dd>
+                  <dt>{fact.label}</dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </article>
+    ))
+  }
+  <nav class="rail" aria-label="Jump to a plugin">
+    {
+      plugins.map((plugin) => (
+        <a href={`#${plugin.id}`} style={`--h:${hueFor(plugin.id)}`} data-rail={plugin.id}>
+          <span>{plugin.name.replace("Glacier", "")}</span>
+        </a>
+      ))
+    }
+  </nav>
+</section>
+
+<style>
+  .worlds {
+    position: relative;
+    z-index: 1;
+  }
+
+  .worlds,
+  .world {
+    scroll-margin-top: calc(-1 * (var(--header-h) + 1.5rem));
+  }
+
+  .world,
+  .rail a {
+    --tone: oklch(0.85 0.09 var(--h));
+  }
+
+  .pane {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+
+  .still {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .still + .inside::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(80deg, rgb(5 9 15 / 0.86), rgb(5 9 15 / 0.5) 45%, rgb(5 9 15 / 0.1) 75%);
+  }
+
+  .inside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    gap: 0 3rem;
+    position: relative;
+    min-height: 100svh;
+    padding-block: 6.5rem 6.75rem;
+    isolation: isolate;
+  }
+
+  .copy {
+    position: relative;
+    z-index: 1;
+    grid-area: 2 / 1;
+    max-width: 44rem;
+  }
+
+  .tag {
+    font-size: 1.08rem;
+    font-weight: 560;
+    color: var(--tone);
+  }
+
+  h2 {
+    margin-top: 0.4rem;
+    margin-left: -0.04em;
+    font-size: clamp(2.2rem, min(6.1vw, 11svh), 5.7rem);
+    white-space: nowrap;
+  }
+
+  .cut {
+    display: inline-block;
+    overflow: hidden;
+    padding-block: 0.06em 0.18em;
+    margin-block: -0.06em -0.18em;
+  }
+
+  .cut > span {
+    display: inline-block;
+  }
+
+  .beats {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.1rem;
+    font-size: 1.06rem;
+    line-height: 1.6;
+    color: rgb(238 244 250 / 0.9);
+  }
+
+  .beat {
+    max-width: 40rem;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1.75rem;
+    padding: 0;
+    list-style: none;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  li {
+    padding-left: 1.1rem;
+    text-indent: -1.1rem;
+  }
+
+  li::before {
+    content: "";
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: 0.65rem;
+    background: var(--tone);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.7rem;
+  }
+
+  .actions .btn-solid {
+    background: var(--tone);
+    color: #0a0e14;
+  }
+
+  .actions .btn-solid:hover {
+    background: #fff;
+  }
+
+  .facts {
+    grid-area: 2 / 2;
+    display: flex;
+    gap: 1.9rem;
+    padding-bottom: 0.35rem;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.6);
+  }
+
+  .facts dd {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-stretch: 118%;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .facts dt {
+    font-size: 0.86rem;
+    color: rgb(238 244 250 / 0.92);
+  }
+
+  .facts > div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pictures {
+    position: absolute;
+    top: 5.75rem;
+    right: 0;
+    perspective: 1300px;
+  }
+
+  .tilt {
+    display: grid;
+    transform-style: preserve-3d;
+  }
+
+  .tilt::before {
+    content: "";
+    position: absolute;
+    inset: -2% -9% -16%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.62) 45%, transparent);
+    transform: translateZ(-1px);
+  }
+
+  .tilt img {
+    width: auto;
+    max-width: min(46vw, 38rem);
+    height: min(43svh, 27rem);
+    object-fit: contain;
+  }
+
+  .axion img,
+  .staff img {
+    height: min(45svh, 29rem);
+  }
+
+  .interlude img {
+    height: auto;
+    width: min(46vw, 38rem);
+    border-radius: 6px;
+  }
+
+  .many .tilt img {
+    grid-area: 1 / 1;
+    height: min(36svh, 20rem, 25vw);
+    border-radius: 6px;
+  }
+
+  .many img:nth-child(1) {
+    transform: translate3d(3%, 4%, 60px) rotate(3deg);
+    z-index: 3;
+  }
+
+  .many img:nth-child(2) {
+    transform: translate3d(-34%, -9%, 0) rotate(-6deg);
+    z-index: 2;
+  }
+
+  .many img:nth-child(3) {
+    transform: translate3d(-66%, 6%, -70px) rotate(-13deg);
+  }
+
+  .rail {
+    display: none;
+  }
+
+  :global(.live) .still,
+  :global(.live) .inside::before {
+    display: none;
+  }
+
+  :global(.live) .world {
+    height: 230vh;
+  }
+
+  :global(.live) .pane {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  :global(.live) .beat {
+    grid-area: 1 / 1;
+    transition: opacity 380ms ease, transform 520ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  :global(.live) .world:not([data-late]) .beat:last-child,
+  :global(.live) .world[data-late] .beat:first-child {
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+  }
+
+  :global(.live) .world[data-late] .beat:first-child {
+    transform: translateY(-14px);
+  }
+
+  :global(.live) .cut > span {
+    transform: translateY(110%);
+    transition: transform 420ms cubic-bezier(0.5, 0, 0.75, 0);
+  }
+
+  :global(.live) .world[data-in] .cut > span {
+    transform: none;
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 26ms);
+  }
+
+  :global(.live) :is(.tag, .beats, .actions, .facts) {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 260ms ease, transform 260ms ease;
+  }
+
+  :global(.live) .world[data-in] :is(.tag, .beats, .actions, .facts) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 700ms ease 260ms, transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 260ms;
+  }
+
+  :global(.live) .world[data-in] :is(.actions, .facts) {
+    transition-delay: 380ms;
+  }
+
+  :global(.live) .pictures {
+    opacity: 0;
+    transform: translate3d(9vw, 5vh, 0) scale(0.9);
+    transition: opacity 260ms ease, transform 420ms ease-in;
+  }
+
+  :global(.live) .world[data-in] .pictures {
+    opacity: 1;
+    transform: none;
+    transition: opacity 500ms ease 160ms, transform 1300ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+  }
+
+  :global(.live) .rail {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.6rem;
+    width: min(100% - 2 * var(--gutter), var(--page));
+    margin: -4.25rem auto 0;
+    padding-bottom: 1.1rem;
+  }
+
+  .rail a {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 0.6rem;
+    font-size: 0.88rem;
+    color: rgb(238 244 250 / 0.72);
+    transition: color 200ms ease;
+  }
+
+  .rail a::before {
+    content: "";
+    height: 2px;
+    background: linear-gradient(to right, var(--tone) var(--p, 0%), rgb(238 244 250 / 0.24) 0);
+  }
+
+  .rail a:hover,
+  .rail a[aria-current] {
+    color: #fff;
+  }
+
+  @media (max-width: 1180px) {
+    .tilt img,
+    .axion img,
+    .staff img {
+      height: min(33svh, 27rem);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .inside {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr auto auto;
+      padding-block: 5rem 4.5rem;
+    }
+
+    .pictures {
+      top: 5rem;
+      left: 0;
+      display: grid;
+      justify-items: center;
+    }
+
+    .tilt img,
+    .axion img,
+    .staff img {
+      max-width: 82vw;
+      height: auto;
+      max-height: 27svh;
+    }
+
+    .interlude img {
+      width: 82vw;
+    }
+
+    .many .tilt {
+      translate: 14% 0;
+    }
+
+    .many .tilt img {
+      width: 48vw;
+      height: auto;
+    }
+
+    .copy {
+      grid-area: 2 / 1;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 9vw, 4rem);
+    }
+
+    .beats {
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+      font-size: 0.95rem;
+    }
+
+    .actions {
+      margin-top: 1.2rem;
+    }
+
+    .facts {
+      grid-area: 3 / 1;
+      margin-top: 1.2rem;
+    }
+
+    .facts dd {
+      font-size: 1.3rem;
+    }
+
+    .rail span {
+      display: none;
+    }
+  }
+
+  @media (max-height: 540px) {
+    .pictures,
+    .facts,
+    :global(.live) .rail {
+      display: none;
+    }
+
+    .inside {
+      padding-block: 5rem 1.5rem;
+    }
+
+    .tag {
+      font-size: 0.95rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+    }
+
+    .beats,
+    .actions {
+      margin-top: 0.8rem;
+    }
+  }
+
+  @media (max-width: 900px) and (max-height: 760px) {
+    .facts {
+      display: none;
+    }
+
+    .pictures {
+      display: none;
+    }
+  }
+</style>
