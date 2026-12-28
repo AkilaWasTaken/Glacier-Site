@@ -57,6 +57,8 @@ SQLite works with no setup. For more than one server, use MySQL or MongoDB plus 
 
 ## Checking it worked
 
+![The status command](/shots/staff/status.webp)
+
 ```text
 /glacierstaff status
 /glacierstaff modules

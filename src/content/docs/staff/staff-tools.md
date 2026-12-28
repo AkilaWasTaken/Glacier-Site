@@ -11,6 +11,8 @@ label: Staff tools
 
 `/staff` (or `/stafftools`) opens the GlacierStaff hub. From there staff reach reports, mining, replays, Helpop, and the moderation, travel and settings pages. It only shows the routes the viewer has permission for.
 
+![The staff hub with the server overview](/shots/staff/hero-workbench.webp)
+
 ```text
 /stafftools players
 /stafftools players Ste
@@ -19,6 +21,8 @@ label: Staff tools
 
 ## The player workbench
 
+![Everything about one player in one menu](/shots/staff/workbench.webp)
+
 `/stafftools player <name|UUID>` opens one player's workbench. It carries that player into every tool, so you don't retype names:
 
 reports · mining · replays · invsee · snapshots · punishments · notes · logs · alts · CPS · freeze · staff activity · watchlist
@@ -26,6 +30,8 @@ reports · mining · replays · invsee · snapshots · punishments · notes · l
 Other menus link back to the same workbench: heads in the staff list, alt-account and watchlist join alerts, and the logs, inventory, reports and ModMail menus.
 
 ## Staff Mode
+
+![The Staff Mode hotbar](/shots/staff/staff-mode.webp)
 
 ```text
 /staffmode toggle
@@ -50,6 +56,8 @@ The default tools:
 Existing configs can fill free slots with the newer shortcuts, or opt out with `general.staffmode.fill-empty-shortcuts`.
 
 ## Vanish and visibility levels
+
+![Vanishing and coming back](/shots/staff/vanish.webp)
 
 ```text
 /vanish
@@ -97,6 +105,8 @@ Waypoints are private to each staff member and survive restarts. `max-personal-w
 Anyone can run `/afk`. Players are also marked AFK after `idle-after` (5 minutes by default). Random TP skips AFK players unless you turn that off.
 
 ## The duty HUD
+
+![The duty sidebar and action bar](/shots/staff/staff-hud.webp)
 
 `/staffhud` opens the HUD settings. Pick one with:
 

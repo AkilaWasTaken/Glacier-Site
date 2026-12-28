@@ -11,6 +11,8 @@ label: Replays and mining
 
 GlacierStaff keeps a short rolling recording of each player. When something happens, it saves the last stretch as a clip.
 
+![A replay, seen from the free camera](/shots/staff/replays.webp)
+
 ### What gets recorded
 
 A clip covers up to `capture.length` (60 seconds by default) before:
@@ -56,6 +58,8 @@ Saving evidence needs `glacierstaff.staff.replays.evidence`.
 ## Mining review
 
 Mining watches for players who find buried rare ores at a suspicious rate.
+
+![Ore x-ray in the mining review](/shots/staff/mining-review.webp)
 
 ### Cases
 

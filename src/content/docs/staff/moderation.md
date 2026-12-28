@@ -11,6 +11,8 @@ label: Moderation
 
 `/punish <player>` opens the punishment menu. What happens next depends on `native.enabled` in `modules/punish.yml`.
 
+![The next step is worked out for you](/shots/staff/punish.webp)
+
 ### Native mode (default)
 
 GlacierStaff issues and stores its own bans, mutes, warnings and kicks, with a full case history. Each reason has an escalation ladder, and the next step is picked from the player's history within `lookback`:
@@ -62,6 +64,8 @@ Set `native.enabled: false`. The menu becomes a configurable set of buttons, eac
 
 Players report with `/report <player> <reason>`. Staff work the queue with `/reports`.
 
+![A report and what you can do with it](/shots/staff/why-reports.webp)
+
 - Switch the queue to priority order and change a report's priority.
 - Claim, resolve or dismiss reports.
 - Jump from a report to its linked replay, invsee or punishment menu.
@@ -72,6 +76,8 @@ With GlacierHub installed, `/report` from the hub lands in the same queue.
 
 ## Helpop and ModMail
 
+![Help requests in the staff hub](/shots/staff/modmail.webp)
+
 Players reach staff with `/modmail <message>` or `/helpop`. In `/helpop view`:
 
 - **Shift-left-click** to claim or release a request.
@@ -80,6 +86,8 @@ Players reach staff with `/modmail <message>` or `/helpop`. In `/helpop view`:
 Mail is always shown as plain text, so players can't inject formatting or click events.
 
 ## Freezing a player
+
+![Freezing from the workbench](/shots/staff/freeze.webp)
 
 ```text
 /freeze Steve 10m Screenshare check
@@ -108,6 +116,8 @@ command-whitelist:
 Set a console command to run if they log out while frozen in `commands.on-quit`, using `{player}` for their name. With Redis, freezes and freeze chat follow the player across servers.
 
 ## Chat control
+
+![Clearing the chat](/shots/staff/chat-control.webp)
 
 ```text
 /cc mute

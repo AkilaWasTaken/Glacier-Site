@@ -11,6 +11,8 @@ Two modules handle inventories. **Invsee** is for looking at, or editing, what a
 
 ## Invsee
 
+![A player's inventory, with their ender chest one click away](/shots/staff/invsee.webp)
+
 ```text
 /invsee Steve
 /invsee Steve ender
@@ -22,6 +24,8 @@ Two modules handle inventories. **Invsee** is for looking at, or editing, what a
 - Views are read-only by default (`read-only-default: true`). Edits need the edit permissions and are checked so they can't duplicate items.
 
 ## Snapshots
+
+![Saving a snapshot from the workbench](/shots/staff/rollbacks.webp)
 
 Snapshots are saved automatically on join, quit and death, and manually with:
 
