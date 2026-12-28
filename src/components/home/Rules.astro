@@ -1,0 +1,368 @@
+---
+import config from "../../../site.config";
+import Words from "../ui/Words.astro";
+
+const { title, items } = config.rules;
+const plugs = ["PlaceholderAPI", "ProtocolLib", "Votifier", "Redis"];
+const owned = ["Listener", "Command", "Task", "Menu", "Database"];
+const map = ["aaaa....bbbb", "aaaaa...bbbb", "aaaa.....bb.", ".aa..cc.....", "....ccccc...", "....cccc...."].join("");
+---
+
+<section class="rules wrap" id="rules">
+  <h2 class="display" data-lines aria-label={title}><Words text={title} /></h2>
+
+  <article class="rule" data-reveal>
+    <div class="say">
+      <h3>{items[0]!.title}</h3>
+      <p>{items[0]!.body}</p>
+    </div>
+    <div class="demo" data-demo="crash">
+      <div class="hotbar" aria-hidden="true">
+        {Array.from({ length: 9 }, (_, i) => <span class="slot">{i < 6 && <i style={`--n:${i}`} />}</span>)}
+      </div>
+      <div class="row">
+        <button class="act" type="button" data-act>Crash the server</button>
+        <p role="status" data-out>Six items in the hotbar.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="rule" data-reveal>
+    <div class="say">
+      <h3>{items[1]!.title}</h3>
+      <p>{items[1]!.body}</p>
+    </div>
+    <div class="demo" data-demo="config">
+      <div class="yaml mono">
+        <p><span>schema-version:</span> <b data-version>3</b></p>
+        <p><span>welcome:</span> <input type="text" value="Hey, glad you're here" aria-label="Welcome message, edit it" maxlength="40" spellcheck="false" /></p>
+        <p class="new" data-new><span>welcome-sound:</span> <b>true</b></p>
+        <p><span>cooldown:</span> <b>30</b></p>
+        <p class="new" data-new><span>show-in-tab:</span> <b>true</b></p>
+      </div>
+      <div class="row">
+        <button class="act" type="button" data-act>Update the plugin</button>
+        <p role="status" data-out>Change the welcome line first, if you like.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="rule" data-reveal>
+    <div class="say">
+      <h3>{items[2]!.title}</h3>
+      <p>{items[2]!.body}</p>
+    </div>
+    <div class="demo" data-demo="folia">
+      <div class="chunks" aria-hidden="true">
+        {[...map].map((region) => <i class={region === "." ? "" : region} data-region={region === "." ? undefined : region} />)}
+      </div>
+      <div class="row">
+        <button class="act" type="button" data-act>Slow one region down</button>
+        <p role="status" data-out>Three regions, each ticking on its own thread.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="rule" data-reveal>
+    <div class="say">
+      <h3>{items[3]!.title}</h3>
+      <p>{items[3]!.body}</p>
+    </div>
+    <div class="demo" data-demo="jar">
+      <div class="plugs">
+        <strong>GlacierHub.jar</strong>
+        {plugs.map((name) => <button type="button" aria-pressed="false" data-plug>{name}</button>)}
+      </div>
+      <div class="row">
+        <p role="status" data-out>Running fine on its own. Plug something in.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="rule" data-reveal>
+    <div class="say">
+      <h3>{items[4]!.title}</h3>
+      <p>{items[4]!.body}</p>
+    </div>
+    <div class="demo" data-demo="stop">
+      <ol class="stack" aria-hidden="true">
+        {owned.map((name) => <li>{name}</li>)}
+      </ol>
+      <div class="row">
+        <button class="act" type="button" data-act>Stop the module</button>
+        <p role="status" data-out>The module holds five things.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+  import "../../scripts/home/demos";
+</script>
+
+<style>
+  .rules {
+    padding-block: clamp(5rem, 14vh, 9rem);
+  }
+
+  h2 {
+    max-width: 14ch;
+    margin-bottom: clamp(2.5rem, 7vh, 4.5rem);
+  }
+
+  .rule {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+    gap: 2rem clamp(2.5rem, 7vw, 7rem);
+    padding-block: clamp(2.5rem, 6vh, 4rem);
+    border-top: 1px solid var(--line);
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 1.1rem + 1.3vw, 2.15rem);
+    font-stretch: 116%;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .say p {
+    max-width: 42ch;
+    margin-top: 0.9rem;
+    color: var(--muted);
+  }
+
+  .demo {
+    display: grid;
+    align-content: space-between;
+    gap: 1.6rem;
+    min-height: 13rem;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.4rem;
+    min-height: 2.6rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .act {
+    height: 2.6rem;
+    padding-inline: 1.1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface-raised);
+    font-weight: 600;
+    color: var(--highlight);
+    transition: background-color 160ms ease, transform 120ms ease;
+  }
+
+  .act:hover {
+    background: var(--accent-dark);
+  }
+
+  .act:active {
+    transform: scale(0.97);
+  }
+
+  .act:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .hotbar {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    max-width: 36rem;
+    padding: 4px;
+    background: #c6c6c6;
+    box-shadow: inset -3px -3px 0 #555, inset 3px 3px 0 #fff;
+  }
+
+  .slot {
+    aspect-ratio: 1;
+    background: #8b8b8b;
+    box-shadow: inset 2px 2px 0 #373737, inset -2px -2px 0 #fff;
+  }
+
+  .slot i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: url("/home/items.webp") calc(var(--n) * 20%) 0 / 600% 100%;
+    scale: 0.84;
+  }
+
+  .yaml {
+    display: grid;
+    padding: 1.1rem 1.3rem;
+    border-left: 2px solid var(--line-strong);
+    background: var(--surface-sunk);
+    font-size: 0.9rem;
+    line-height: 2;
+  }
+
+  .yaml span {
+    color: var(--primary);
+  }
+
+  .yaml b {
+    font-weight: 500;
+  }
+
+  .yaml input {
+    width: min(100%, 18rem);
+    padding: 0 0.4rem;
+    border: 0;
+    border-bottom: 1px solid var(--tone);
+    background: color-mix(in oklab, var(--tone) 12%, transparent);
+    color: #fff;
+  }
+
+  .new {
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: height 480ms var(--ease-out), opacity 480ms ease;
+  }
+
+  .new:global(.on) {
+    height: 2em;
+    opacity: 1;
+  }
+
+  .new::before {
+    content: "+ ";
+    color: #7fd1a8;
+  }
+
+  .chunks {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3px;
+    max-width: 30rem;
+  }
+
+  .chunks i {
+    aspect-ratio: 1.3;
+    background: var(--surface-raised);
+  }
+
+  .chunks :is(.a, .b, .c) {
+    background: var(--c);
+    animation: tick var(--t, 900ms) steps(1) infinite;
+  }
+
+  .a {
+    --c: oklch(0.78 0.09 236);
+  }
+
+  .b {
+    --c: oklch(0.8 0.1 165);
+    animation-delay: -300ms !important;
+  }
+
+  .c {
+    --c: oklch(0.8 0.09 300);
+    animation-delay: -600ms !important;
+  }
+
+  .chunks .a:global(.slow) {
+    --c: oklch(0.7 0.16 35);
+    --t: 3600ms;
+  }
+
+  @keyframes tick {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  .plugs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .plugs strong {
+    margin-right: 0.6rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--tone);
+    color: var(--surface);
+  }
+
+  .plugs button {
+    height: 2.75rem;
+    padding-inline: 1rem;
+    border: 1px dashed var(--line-strong);
+    color: var(--muted);
+    transition: translate 320ms var(--ease-out), background-color 200ms ease, color 200ms ease;
+  }
+
+  .plugs button:hover {
+    color: var(--highlight);
+  }
+
+  .plugs button[aria-pressed="true"] {
+    translate: -0.35rem 0;
+    border-style: solid;
+    background: var(--accent-dark);
+    color: #fff;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stack li {
+    padding: 1.3rem 1.2rem;
+    background: var(--surface-raised);
+    border-bottom: 3px solid var(--tone);
+    font-weight: 600;
+    transition: opacity 260ms ease, transform 380ms cubic-bezier(0.5, 0, 0.75, 0);
+  }
+
+  .stack li:global(.gone) {
+    opacity: 0;
+    transform: translateY(2.2rem);
+  }
+
+  @media (max-width: 900px) {
+    .rule {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .demo {
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .stack li {
+      padding: 0.8rem 0.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chunks :is(.a, .b, .c) {
+      animation: none;
+    }
+
+    .demo * {
+      transition: none !important;
+    }
+  }
+</style>
