@@ -11,6 +11,8 @@ label: Reporting and the queue
 
 `/report` opens the player list: everyone online on the network except the player themselves and anyone with the exempt permission. Each head shows the server the player is on. **Search** filters by part of a name.
 
+![Choosing who to report](/shots/reports/why-picker.webp)
+
 After picking a player:
 
 - **Reasons.** One icon per reason in `modules/reports.yml`, in the order they're written.
@@ -35,11 +37,16 @@ A report is refused, with a message saying why, when:
 
 Details, evidence, notes and decision reasons use the client's own text box: a dialog on Java 1.21.6+, an anvil on older Java and a form field on Bedrock. Long fields get a taller box in dialogs. An anvil holds 50 characters (35 before 1.20.5); when a field allows more, the anvil also shows the command to type instead.
 
+![Typing the details in an anvil](/shots/reports/details.webp)
+
 Set `menus.text-input` in `settings.yml` to `dialog`, `anvil` or `chat` to force one style. With `chat`, players get a clickable line that puts the command in their chat box.
 
 Text that's too long reopens the box with what they wrote cut to fit, so nothing has to be typed again.
 
 ## For staff
+
+![A claimed case in the queue](/shots/reports/queue.webp)
+![An open case](/shots/reports/case.webp)
 
 `/reports` opens the queue. The tabs along the top are:
 
@@ -84,6 +91,8 @@ Notes are for staff only. The timeline lists every entry for the case, newest fi
 
 **Escalation.** When three different players report the same person within 30 minutes, every open case against them goes to Urgent and staff get one alert. Change it under `general.escalation` in `modules/reports.yml`.
 
+![Three reports turn a case urgent](/shots/reports/escalation.webp)
+
 **Chat log.** The `chatlog` module keeps each player's last 20 chat messages from the past 15 minutes in memory. A report attaches the reported player's lines to the case. Commands are never recorded, and nothing is written to disk until a report is filed. Leave out servers such as an auth lobby with `general.ignored-servers` in `modules/chatlog.yml`.
 
 **Expiry.** Open cases nobody claimed close as Expired after 7 days with no activity. Evidence, notes and priority changes count as activity. Set `general.expire-after: 0s` in `modules/staff.yml` to keep them open.
@@ -95,5 +104,7 @@ Notes are for staff only. The timeline lists every entry for the case, newest fi
 ## Alerts
 
 Staff alerts are clickable and open the case. By default staff hear about new reports, new evidence, reopened cases and escalations. Reporters hear when their report is claimed, resolved, dismissed, reopened or expired. Both lists are in `modules/alerts.yml`.
+
+![Alerts from the whole network in staff chat](/shots/reports/why-alert.webp)
 
 Each moderator can mute their own alerts with `/reports alerts off`. The choice is saved, and with MySQL it follows them to every proxy.

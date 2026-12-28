@@ -14,6 +14,8 @@ When a module is off, its commands stay registered and answer that the module is
 
 All modules start enabled except `discord`, which needs a webhook first. `core` is always on and isn't listed in `modules.yml`.
 
+![The module menu, with Discord off](/shots/reports/modules-menu.webp)
+
 ## Reference
 
 | ID | Name | What it does | Guide |

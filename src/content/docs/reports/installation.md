@@ -33,6 +33,8 @@ If PacketEvents isn't there, the console says so and menus use chat.
 
 ## First report
 
+![Checking a report before it goes out](/shots/reports/review.webp)
+
 1. Join with two accounts, or ask a friend.
 2. Run `/report`, click the other player, pick a reason and click **Send Report**.
 3. On a staff account, click the alert or run `/reports`, open the case and click **Claim**.

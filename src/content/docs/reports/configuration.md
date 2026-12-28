@@ -37,6 +37,8 @@ Durations are written like `45s`, `10m`, `6h`, `7d` or `1d12h`. `0s` turns a tim
 
 ## Report reasons
 
+![The reasons as players see them](/shots/reports/reasons.webp)
+
 Reasons are the `categories` section of `modules/reports.yml`, shown in the order they're written:
 
 ```yaml

@@ -48,6 +48,8 @@ Switching backend doesn't copy existing cases. Close or note anything you want t
 
 The `discord` module posts to a Discord channel through a webhook.
 
+![A new report in Discord](/shots/reports/discord-embed.webp)
+
 1. In Discord, open **Server Settings → Integrations → Webhooks**, create a webhook and copy its URL.
 2. Paste it into `general.webhook-url` in `modules/discord.yml`.
 3. Turn the module on with `/reports modules discord on`.

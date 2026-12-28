@@ -12,6 +12,8 @@ It runs on Velocity, BungeeCord and its forks, and WaterdogPE, from one JAR. It 
 
 ## How a report runs
 
+![The staff queue, with an urgent case nobody has claimed](/shots/reports/hero-queue.webp)
+
 1. **Pick a player.** `/report` opens a list of everyone online on the network, with their skins. Players can search it, or skip it with `/report <name>`.
 2. **Pick a reason.** Reasons come from `modules/reports.yml`. Each one sets the priority the case starts at.
 3. **Check and send.** The review screen shows what's about to be sent. Details are optional unless you make them required.
