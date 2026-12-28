@@ -1,0 +1,166 @@
+---
+import config from "../../../site.config";
+import { fill, getPlugins, getTotals } from "../../lib/catalog";
+import { docHref, getDocs } from "../../lib/docs";
+import { hueFor } from "../../lib/hues";
+import Words from "../ui/Words.astro";
+
+const title = fill(config.modules.title, await getTotals());
+const docs = await getDocs();
+const groups = (await getPlugins())
+  .filter((plugin) => plugin.data.modules.length > 0)
+  .map(({ id, data }) => {
+    const own = docs.filter((doc) => doc.data.product === id);
+    const page = own.find((doc) => /\/(modules|games)$/.test(docHref(doc))) ?? own[0]!;
+    return { id, name: data.name.replace("Glacier", ""), href: docHref(page), modules: data.modules };
+  });
+---
+
+<section class="modules wrap" id="modules" data-modules>
+  <div class="head">
+    <h2 class="display" data-lines aria-label={title}><Words text={title} /></h2>
+    <p class="says" data-says data-hint={config.modules.hint}>{config.modules.hint}</p>
+    <p class="touch">{config.modules.touchHint}</p>
+  </div>
+  <div class="wall">
+    {
+      groups.map((group) => (
+        <div class="group" style={`--h:${hueFor(group.id)}`}>
+          <h3>{group.name}</h3>
+          <ul>
+            {group.modules.map((module) => (
+              <li>
+                <a href={group.href} data-says-this={module.summary}>
+                  {module.name}
+                  <span class="sr-only">. {module.summary}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const wall = document.querySelector<HTMLElement>("[data-modules]")!;
+  const says = wall.querySelector<HTMLElement>("[data-says]")!;
+  const tell = (event: Event): void => {
+    const link = (event.target as HTMLElement).closest<HTMLElement>("[data-says-this]");
+    if (!link) return;
+    says.textContent = link.dataset.saysThis!;
+    says.style.color = getComputedStyle(link).getPropertyValue("--tone-now");
+  };
+  const quiet = (): void => {
+    says.textContent = says.dataset.hint!;
+    says.style.color = "";
+  };
+  wall.addEventListener("pointerover", tell);
+  wall.addEventListener("focusin", tell);
+  wall.querySelector(".wall")!.addEventListener("pointerleave", quiet);
+</script>
+
+<style>
+  .modules {
+    padding-block: 1rem clamp(5rem, 14vh, 9rem);
+  }
+
+  .head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: grid;
+    gap: 0.8rem;
+    padding-block: 5.5rem 1.2rem;
+    background: linear-gradient(var(--surface) 88%, transparent);
+  }
+
+  .says {
+    min-height: 3.2em;
+    max-width: 60ch;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--muted);
+    transition: color 200ms ease;
+  }
+
+  .touch {
+    display: none;
+    color: var(--muted);
+  }
+
+  @media (hover: none) {
+    .head {
+      position: static;
+    }
+
+    .says {
+      display: none;
+    }
+
+    .touch {
+      display: block;
+    }
+  }
+
+  .wall {
+    display: grid;
+    gap: 2.2rem;
+    margin-top: 1rem;
+  }
+
+  .group {
+    --tone: oklch(0.83 0.085 var(--h));
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+
+  h3 {
+    font-size: 1rem;
+    color: var(--tone);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    --tone-now: var(--tone);
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 0.95rem + 0.95vw, 1.75rem);
+    font-stretch: 112%;
+    font-weight: 640;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    transition: color 180ms ease, opacity 180ms ease;
+  }
+
+  @media (hover: hover) {
+    .wall:has(a:hover) a:not(:hover) {
+      opacity: 0.32;
+    }
+
+    a:hover {
+      color: var(--tone);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .head {
+      padding-top: 5rem;
+    }
+
+    .group {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
+    }
+  }
+</style>
