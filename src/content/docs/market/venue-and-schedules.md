@@ -9,6 +9,8 @@ label: Venue and schedules
 
 ## The venue
 
+![An auctioneer NPC at the venue](/shots/market/npcs.webp)
+
 Each auction has five points, saved in its own file. Stand on the spot and run:
 
 ```text
@@ -45,6 +47,8 @@ npcs:
 NPCs stand there all the time, whether or not their auction is running. The display stand only shows while its auction runs. Its text lives in `lang/en/venue.yml`. Its height and refresh rate are set in `modules/venue.yml`.
 
 ## Schedules
+
+![Switching schedules on from the editor](/shots/market/schedules.webp)
 
 Schedules live in `modules/scheduler.yml`. Each one opens one auction:
 

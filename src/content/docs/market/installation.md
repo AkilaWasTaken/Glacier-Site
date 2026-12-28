@@ -51,6 +51,8 @@ SQLite works with no setup. Held bids, claims, history and schedule runs are all
 
 ## Checking it worked
 
+![The status command with Discord switched off](/shots/market/status.webp)
+
 ```text
 /glaciermarket status
 /bm list

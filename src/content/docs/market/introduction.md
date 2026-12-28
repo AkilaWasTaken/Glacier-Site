@@ -12,6 +12,8 @@ It shares its architecture with [GlacierHub](/docs/hub/introduction) and [Glacie
 
 ## How a session runs
 
+![A Totem of Undying with eight seconds left](/shots/market/hero-bidding.webp)
+
 1. **Lobby.** The auction opens and players join, through `/bm join` or the entrance NPC. If too few join before the countdown ends, the session is called off and entry fees are refunded.
 2. **Preview.** Each lot is revealed for a few seconds with its starting price. Mystery lots show a cover item instead.
 3. **Bidding.** Players bid from the menu, the chat or the auctioneer NPC. Late bids add time back on the clock.

@@ -14,6 +14,8 @@ When a module is off, its commands stay registered and answer with a "module dis
 
 All modules start enabled except `discord`, which needs a webhook first. `core` is always on and isn't listed.
 
+![The module menu](/shots/market/modules-menu.webp)
+
 ## Reference
 
 | ID | Name | What it does | Guide |

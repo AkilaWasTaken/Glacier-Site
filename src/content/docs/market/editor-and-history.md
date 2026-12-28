@@ -9,6 +9,8 @@ label: Editor and history
 
 ## The editor
 
+![One lot in the editor](/shots/market/lot-editor.webp)
+
 `/bmeditor` lists every auction. Click one to edit it, shift-right-click twice to delete it, or use the create button. From chat:
 
 ```text
@@ -59,11 +61,15 @@ The rest of the menu lists its lots, with each lot's real odds as a percentage. 
 
 Winnings that didn't fit in a player's inventory, or that were won while they were offline, wait in `/claims`. Click an item to take it, or collect everything at once. Players are reminded on join while anything is waiting.
 
+![Items waiting in the claim box](/shots/market/claims.webp)
+
 Other plugins can put items in a player's claim box with the [Claims API](/docs/market/api#feature-apis).
 
 ## History
 
 Every sold lot is saved with its buyer, price, currency, bid count, date and the item itself.
+
+![A past sale, with the buyer and the price](/shots/market/history.webp)
 
 | Command | Shows |
 | --- | --- |

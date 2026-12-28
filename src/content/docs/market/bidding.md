@@ -9,6 +9,8 @@ label: Bidding and payments
 
 ## Placing a bid
 
+![Who bid, how much and how long ago](/shots/market/bidding.webp)
+
 Players bid three ways:
 
 - **The bidding menu** (`/bm` or the auctioneer NPC). Quick-bid buttons bid 1, 2, 5 or 10 steps above the minimum. The custom button asks for an amount in chat.
@@ -40,6 +42,8 @@ bidding:
 
 `/bm autobid 25k` or the auto-bid button sets the most you're willing to pay. When someone outbids you, the plugin places the next bid for you, at the current minimum, as long as that's within your limit. You only get an outbid message once your limit has been passed.
 
+![The auto-bid button](/shots/market/auto-bid.webp)
+
 If two players both have auto-bid on, the plugin doesn't trade bids one step at a time. It places one bid for the player with the higher limit, one step above the other player's limit. Only the amount that was actually bid is held, not your whole limit.
 
 Auto-bid lasts for one lot. It stops, with a message, when you log off, can't afford the next step, or someone goes past your limit. `/bm autobid off` or right-clicking the button turns it off. Server owners can remove it with `bid-buttons.auto-bid: false`.
@@ -47,6 +51,8 @@ Auto-bid lasts for one lot. It stops, with a message, when you log off, can't af
 ## Buy-now
 
 Lots with a `buy-now` price get a buy-now button (click it twice) and `/bm buynow`. Paying the price ends the lot straight away. A normal bid that reaches the buy-now price is treated the same way, and a quick-bid button that would go over it bids exactly the buy-now price instead. If bidding goes past the buy-now price first, the button disappears and the lot carries on like any other.
+
+![A lot with a buy-now price](/shots/market/buy-now.webp)
 
 ## Payment modes
 
@@ -62,6 +68,8 @@ Levels and items are always taken when the bid is placed, even under `ON_WIN`, b
 Held bids and entry fees are written to storage when they're taken. If the server stops in the middle of an auction, they're paid back on the next start. Refunds and winnings for players who are offline are handed over when they next join.
 
 ## Currencies
+
+![Switching the currency you pay with](/shots/market/currency.webp)
 
 ```yaml
 default: money

@@ -13,6 +13,8 @@ Create one with `/bmeditor create <id>`, or copy `example.yml`. Changes apply to
 
 ## Timing
 
+![The announcement when a market opens](/shots/market/announce.webp)
+
 ```yaml
 lots-per-session:
   min: 3
@@ -72,6 +74,8 @@ joining:
 ## Lots
 
 Every lot needs an `item`. Everything else is optional.
+
+![A mystery lot in the editor](/shots/market/mystery.webp)
 
 ```yaml
 lots:
@@ -136,5 +140,7 @@ A bid that reaches the buy-now price ends the lot, including a bid placed by aut
 ## Ending a session
 
 A completed session ends with a summary of how many lots sold, the total and the biggest spender.
+
+![A sale in chat, then the next lot](/shots/market/sold.webp)
 
 `/bm stop <auction>` ends one early and refunds held bids. `/bm skip <auction>` moves it to its next step: ends the lobby, opens bidding or closes the current lot.
