@@ -66,24 +66,22 @@ const discord = "https://discord.glacierlabs.dev";
 
 | Write | Get |
 | :--- | :--- |
-| `\n` in a headline | A line break |
-| `_word` | The word in the italic serif accent. `"Come _say _hi."` puts "say hi" in italics |
 | `{modules}`, `{commands}`, `{apiHooks}`, `{events}`, `{plugins}`, `{pluginNames}` | Totals filled in from the plugin files, so they never go stale |
 | Backticks in docs quick-start steps | Inline code |
 
 ### Appearance
 
-The Frosted Steel palette is defined in the `:root` block of `src/styles/global.css`.
+The palette is defined in the `:root` block of `src/styles/global.css`.
 
 | Variable | Default |
 | :--- | :--- |
-| `--surface` | `#151F2C` |
-| `--surface-sunk` | `#111A25` |
-| `--accent-dark` | `#25374D` |
-| `--secondary` | `#647F9C` |
-| `--primary` | `#A0B4C8` |
-| `--highlight` | `#E2E8F0` |
-| `--muted` | `#94A3B8` |
+| `--surface` | `#0A0E14` |
+| `--surface-sunk` | `#0E131B` |
+| `--accent-dark` | `#1D2836` |
+| `--secondary` | `#6F8AA6` |
+| `--primary` | `#A9CBEA` |
+| `--highlight` | `#EEF4FA` |
+| `--muted` | `#A3B1C1` |
 
 ### Logo
 
@@ -101,8 +99,20 @@ To use a different file, set `studio.icon` to its path in `public/`.
 1. Copy `src/content/plugins/hub.yaml` to `src/content/plugins/<id>.yaml`. The file name is the plugin's id.
 2. Fill in its details and `console` block. The console lines type out one by one as visitors scroll past.
 3. Add at least one page in `src/content/docs/<id>/` with `product: <id>` in its frontmatter.
+4. Pick its colour in `src/lib/hues.ts`. The docs use it for links and the current page.
 
-The plugin then shows up in the projects section, the module marquee, every total, the docs sidebar, the docs landing page and search. `order` sets its position.
+The home page also needs a film of its world in `public/films/`. All of them are 60 fps, silent and loop cleanly.
+
+| File | Size | Used on |
+| :--- | :--- | :--- |
+| `<id>.av1.mp4` | 2560 × 1440, AV1 | Large screens that can play it |
+| `<id>.mp4` | 1920 × 1080, H.264 | Laptops and everything else |
+| `<id>-tall.mp4` | 810 × 1440, H.264 | Phones and upright tablets |
+| `<id>.webp`, `<id>-tall.webp` | First frame of each shape | While a film loads, and for visitors who turned motion off |
+
+The picture that floats in front is set in `projects.pictures` in `site.config.ts`. Enlarge menu screenshots about four times without smoothing first, so they stay crisp at any size.
+
+The plugin then shows up in its own world on the home page, the module wall, the consoles, every total, the docs sidebar, the docs landing page and search. `order` sets its position.
 
 | Field | Notes |
 | :--- | :--- |
@@ -110,8 +120,6 @@ The plugin then shows up in the projects section, the module marquee, every tota
 | `order` | Sort position, lowest first |
 | `icon` | Any icon name from `src/lib/icons.ts` |
 | `docsBlurb` | One line on the docs landing card |
-| `store` | The BuiltByBit page, linked on the home page and in the docs |
-| `source` | GitHub link, only for free and open source plugins. The store button then says it's free |
 | `console` | `title` for the window bar, then `lines`. Each line is `log:`, `cmd:`, `out:` or `warn:` |
 | `stats` | `commands`, `apiHooks`, `events`. The module count comes from `modules` |
 | `highlights` | Bullet points on the project card |
@@ -135,6 +143,10 @@ order: 2
 - `section` is one of `docs.sections`.
 - `label` sets a shorter name for the sidebar.
 
+An image on its own line becomes a figure with the alt text as its caption. Several in a row become a gallery. Screenshots live in `public/shots/<id>/`. A menu cut out on a transparent background stands on a plain panel.
+
+The same syntax takes an `.mp4`, which loops silently while it is on screen. Recordings live in `public/clips/`, each with a `.webp` of its first frame beside it.
+
 Callouts use GitHub syntax. Start a blockquote with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`.
 
 Every page is also published as raw Markdown at the same URL with `.md` on the end.
@@ -146,7 +158,10 @@ Every page is also published as raw Markdown at the same URL with `.md` on the e
 ├── public/
 │   ├── favicon.ico
 │   ├── apple-touch-icon.png
-│   └── glacier-*.webp
+│   ├── clips/
+│   ├── films/
+│   ├── home/
+│   └── shots/
 ├── src/
 │   ├── components/
 │   ├── content/
@@ -167,9 +182,14 @@ Every page is also published as raw Markdown at the same URL with `.md` on the e
 | `src/lib/catalog.ts` | Plugins, docs books and computed totals |
 | `src/lib/docs.ts` | Docs ordering, grouping and validation |
 | `src/lib/enhance.ts` | Callouts, heading anchors and table wrappers, applied at build time |
+| `src/styles/docs.css` | Docs colours, motion and everything inside a page |
 | `src/lib/og.ts` | Link preview images for every page, rendered at build time |
-| `src/scripts/igloo.ts` | The animated igloo in the home page hero |
-| `src/scripts/motion.ts` | Smooth scrolling and scroll-driven animation |
+| `src/scripts/home/glacier.ts` | The glacier: mountains, trees, igloo, sky and light |
+| `src/scripts/home/glsl.ts` | Shader code the glacier shares |
+| `src/scripts/home/stage.ts` | The camera flight, the eight worlds and the picture quality on each device |
+| `src/scripts/home/home.ts` | Turns the scroll position into what the stage shows, plus the other scroll motion |
+| `src/scripts/home/four.ts` | The Four in a Row game. Test it with `node --test src/scripts/home/four.test.ts` |
+| `src/scripts/home/demos.ts` | The five small demos in the rules section |
 | `src/styles/global.css` | Palette, fonts and shared styles |
 
 ## Deployment
@@ -188,4 +208,4 @@ No environment variables are needed.
 
 ## Credits
 
-The hero photography is from the [National Park Service](https://npgallery.nps.gov/AssetDetail/3f230eb6-b3ae-4804-afbb-4c494f177615) and is in the public domain.
+The worlds on the home page are shots from our own trailers. The glacier is drawn in code.
