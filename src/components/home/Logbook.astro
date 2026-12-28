@@ -1,15 +1,14 @@
 ---
 import config from "../../../site.config";
+import { hueFor } from "../../lib/hues";
 import Words from "../ui/Words.astro";
 
-const { label, title, note, stats, entries } = config.logbook;
-const tone = (project: string): string => project.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const { title, note, stats, entries } = config.logbook;
 ---
 
 <section class="log wrap" id="log">
   <div class="side">
-    <p class="eyebrow" data-reveal>{label}</p>
-    <h2 data-lines><Words text={title} /></h2>
+    <h2 class="display" data-lines aria-label={title}><Words text={title} /></h2>
     <p class="note" data-reveal>{note}</p>
     <dl class="effort" data-reveal>
       {
@@ -27,8 +26,8 @@ const tone = (project: string): string => project.toLowerCase().replace(/[^a-z0-
     {
       entries.map((entry) => (
         <li data-reveal>
-          <time class="mono">{entry.date}</time>
-          <span class:list={["tag", tone(entry.project)]}>{entry.project}</span>
+          <time>{entry.date}</time>
+          <span class="tag" style={entry.project === "Both" ? undefined : `--h:${hueFor(entry.project.toLowerCase())}`}>{entry.project}</span>
           <p>{entry.text}</p>
         </li>
       ))
@@ -51,11 +50,7 @@ const tone = (project: string): string => project.toLowerCase().replace(/[^a-z0-
   }
 
   h2 {
-    margin-top: 1.25rem;
-    font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4.4rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.05em;
+    font-size: clamp(2.2rem, 1.2rem + 2.6vw, 3.6rem);
   }
 
   .note {
@@ -72,9 +67,10 @@ const tone = (project: string): string => project.toLowerCase().replace(/[^a-z0-
 
   .effort dd {
     font-size: clamp(1.8rem, 1.3rem + 1.4vw, 2.6rem);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1;
+    font-family: var(--font-display);
+    font-stretch: 118%;
+    font-weight: 700;
+    line-height: 1.1;
     font-variant-numeric: tabular-nums;
   }
 
@@ -93,59 +89,21 @@ const tone = (project: string): string => project.toLowerCase().replace(/[^a-z0-
 
   .entries li {
     display: grid;
-    grid-template-columns: 5.5rem 4rem minmax(0, 1fr);
+    grid-template-columns: 5.5rem 5rem minmax(0, 1fr);
     gap: 1.25rem;
     align-items: baseline;
-    padding-block: 1.35rem;
+    padding-block: 1.05rem;
     border-bottom: 1px solid var(--line-soft);
-    transition: background-color 0.3s;
-  }
-
-  .entries li:hover {
-    background: linear-gradient(90deg, color-mix(in oklab, var(--accent-dark) 35%, transparent), transparent);
   }
 
   time {
-    font-size: 0.78rem;
+    font-size: 0.92rem;
     color: var(--faint);
   }
 
   .tag {
-    justify-self: start;
-    padding: 0.1rem 0.5rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
     font-weight: 600;
-    border: 1px solid var(--line);
-    color: var(--muted);
-  }
-
-  .tag.hub {
-    color: var(--primary);
-  }
-
-  .tag.staff {
-    color: #c8b89a;
-  }
-
-  .tag.market {
-    color: #b4a0c8;
-  }
-
-  .tag.reports {
-    color: #a0c8bc;
-  }
-
-  .tag.shards {
-    color: #a0bcd8;
-  }
-
-  .tag.tabletop {
-    color: #b9cc9a;
-  }
-
-  .tag.interlude {
-    color: #c8a0b0;
+    color: oklch(0.83 0.085 var(--h, 236));
   }
 
   .entries p {
