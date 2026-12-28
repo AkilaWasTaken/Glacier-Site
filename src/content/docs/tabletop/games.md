@@ -7,6 +7,19 @@ order: 1
 label: Games
 ---
 
+![Chess](/shots/tabletop/board-chess.webp)
+![Checkers](/shots/tabletop/board-checkers.webp)
+![Four in a Row](/shots/tabletop/board-fourinarow.webp)
+![Tic-Tac-Toe](/shots/tabletop/board-tictactoe.webp)
+![Reversi](/shots/tabletop/board-reversi.webp)
+![Battleship](/shots/tabletop/board-battleship.webp)
+![Poker](/shots/tabletop/board-poker.webp)
+![Rock Paper Scissors](/shots/tabletop/board-rps.webp)
+![Pig Dice](/shots/tabletop/board-pig.webp)
+![Memory](/shots/tabletop/board-memory.webp)
+![Dots and Boxes](/shots/tabletop/board-dotsandboxes.webp)
+![Mancala](/shots/tabletop/board-mancala.webp)
+
 | Game | Command | Players | Turn | Match clock |
 | --- | --- | --- | --- | --- |
 | Chess | `/chess` | 2 | 60s | 600s |

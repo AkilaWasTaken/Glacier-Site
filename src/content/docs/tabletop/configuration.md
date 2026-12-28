@@ -35,6 +35,8 @@ Every file is in `plugins/GlacierTabletop/` and explains its options in comments
 
 `rating.start` is the rating everyone begins with in each game, 1000 by default. `rating.k-factor` is how far one match can move it, 32 by default. Beating a stronger player moves you further.
 
+![A player's record in each game, and the top players](/clips/tabletop-record.mp4)
+
 ## Several servers
 
 Point the servers at the same MySQL or MongoDB database to share records and ratings. World tables and held stakes stay with the server they belong to. Players at different servers can't play each other.

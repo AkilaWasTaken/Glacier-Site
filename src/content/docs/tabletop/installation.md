@@ -22,6 +22,8 @@ If it finds none, every table plays free.
 
 ## A first match
 
+![Challenging someone nearby](/shots/tabletop/challenge.webp)
+
 1. Type `/games`, look at a game and click it.
 2. Pick a stake, or leave it on Free.
 3. Click **Open a table**. Everyone who can play sees a line in chat they can click.
@@ -30,6 +32,8 @@ If it finds none, every table plays free.
 ## Tables in the world
 
 Look at a block within six blocks and run `/tabletop place chess`. The block becomes a table: it gets a floating sign with the open tables and running matches, and right-clicking it opens that game.
+
+![A chess table in the world](/shots/tabletop/table.webp)
 
 While it's a table, the block can't be blown up, burned or pushed, and only players with `glaciertabletop.manage.tables.edit` can break it. `/tabletop remove` or breaking the block turns it back.
 

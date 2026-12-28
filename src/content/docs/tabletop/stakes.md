@@ -24,6 +24,10 @@ Stakes are optional. Without a currency plugin, or with `provider: none`, every 
 
 Opening a table doesn't cost anything. The stake is taken from every player at the moment the match starts. If one of them can't pay, nobody is charged and the match doesn't start.
 
+![Picking a stake, then challenging someone nearby](/clips/tabletop-stake.mp4)
+
+![The winner takes the pot](/shots/tabletop/checkmate.webp)
+
 | What happens | Where the stakes go |
 | --- | --- |
 | Somebody wins | The winner gets the pot, minus the fee |

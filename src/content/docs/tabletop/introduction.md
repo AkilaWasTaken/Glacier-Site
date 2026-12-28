@@ -14,6 +14,8 @@ GlacierTabletop is free and open source. Download it on [BuiltByBit](https://bui
 
 ## Where players start
 
+![Browsing the games, then opening one](/clips/tabletop-menu.mp4)
+
 Players only need `/games`. The screen has three pages:
 
 | Page | What's on it |
@@ -22,9 +24,13 @@ Players only need `/games`. The screen has three pages:
 | Tables | Every open table and every running match. Click to join or watch |
 | Record | Wins, streaks and ratings per game, and the ten best players |
 
+![The Tables page: pick a match and watch it](/clips/tabletop-tables.mp4)
+
 Look at something and click to use it. Left and right click do the same. Sneak closes the screen.
 
 ## How a match works
+
+![The last moves of a chess match](/clips/tabletop-chess.mp4)
 
 1. **Finding someone.** A player opens a table and others join it, or they invite one player.
 2. **The stake.** If the table has one, it's taken from every player when the match starts. See [stakes](/docs/tabletop/stakes).
