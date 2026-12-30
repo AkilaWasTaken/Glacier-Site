@@ -65,5 +65,9 @@ const imageUrl = new URL(image, Astro.site);
       <slot />
     </main>
     {chrome === "site" && <Footer />}
+    <script>
+      import { inject } from "@vercel/analytics";
+      inject();
+    </script>
   </body>
 </html>
